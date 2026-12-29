@@ -1,0 +1,136 @@
+{
+  "featured": [
+    {
+      "id": "all-modern-rugs",
+      "category": "Shopify",
+      "year": "2026",
+      "title": "All Modern Rugs",
+      "subtitle": "Australian E-Commerce Storefront · Shopify",
+      "description": "Custom-tailored Shopify e-commerce storefront for All Modern Rugs featuring responsive collection filtering, high-speed product pages, and conversion-focused checkout flow.",
+      "domain": "allmodernrugs.com.au",
+      "url": "https://allmodernrugs.com.au/",
+      "tags": ["Shopify", "Liquid", "E-Commerce", "JavaScript"],
+      "highlights": [
+        "Responsive Shopify storefront optimized for large visual rug catalogs.",
+        "Smooth collection filtering, size/variant selection, and mobile UX.",
+        "Performance-tuned assets for fast browsing and checkout."
+      ]
+    },
+    {
+      "id": "the-drone-guy-network",
+      "category": "WordPress",
+      "year": "2026",
+      "title": "The Drone Guy Network",
+      "subtitle": "Aerial Media & Services Platform · WordPress",
+      "description": "Full-featured WordPress website for The Drone Guy Network with custom layouts, media showcase, responsive navigation, and streamlined service inquiries.",
+      "domain": "thedroneguynetwork.com",
+      "url": "https://thedroneguynetwork.com/",
+      "tags": ["WordPress", "PHP", "JavaScript"],
+      "highlights": [
+        "Custom WordPress build tailored for aerial photography and drone services.",
+        "Responsive media-rich sections with fast page load performance.",
+        "Clean lead generation and service inquiry workflow."
+      ]
+    },
+    {
+      "id": "afs-joints",
+      "category": "Laravel",
+      "year": "2026",
+      "title": "AFS Joints",
+      "subtitle": "Industrial Engineering Platform · Laravel",
+      "description": "Robust Laravel web application for AFS Joints engineered with structured product architecture, clean server-side logic, and responsive UI.",
+      "domain": "afsjoints.com",
+      "url": "http://afsjoints.com/",
+      "tags": ["Laravel", "PHP", "MySQL", "Blade"],
+      "highlights": [
+        "Built on Laravel MVC architecture for reliability and maintainability.",
+        "Structured industrial catalog and technical specification pages.",
+        "Secure server-side form handling and responsive layout."
+      ]
+    },
+    {
+      "id": "novacell",
+      "category": "Mobile App API",
+      "year": "2026",
+      "title": "NovaCell",
+      "subtitle": "Mobile App Backend & REST API Integration",
+      "description": "Designed and delivered production REST APIs powering the NovaCell mobile application, ensuring fast, secure data exchange and reliable backend workflows.",
+      "domain": "novacell.com",
+      "url": "http://novacell.com/",
+      "tags": ["REST API", "Mobile App API", "Backend"],
+      "highlights": [
+        "Architected clean, well-documented REST API endpoints for mobile clients.",
+        "Implemented secure authentication, validation, and structured JSON responses.",
+        "Optimized database queries for low-latency mobile app performance."
+      ]
+    },
+    {
+      "id": "plescort",
+      "category": "Craft CMS",
+      "year": "2026",
+      "title": "Plescort",
+      "subtitle": "Custom Content Architecture · Craft CMS",
+      "description": "Bespoke Craft CMS website for Plescort built with modular Twig templates, flexible content fields, and crisp responsive styling.",
+      "domain": "plescort.com",
+      "url": "https://www.plescort.com/",
+      "tags": ["Craft CMS", "Twig", "PHP"],
+      "highlights": [
+        "Modular Craft CMS matrix/section setup for effortless content management.",
+        "Clean Twig templating with fast server-side rendering.",
+        "Responsive, cross-browser tested frontend experience."
+      ]
+    }
+  ],
+  "archive": [
+    {
+      "id": "sulforaplus",
+      "year": "2026",
+      "title": "SulforaPlus",
+      "subtitle": "Health & Wellness E-Commerce Store",
+      "sector": "Shopify",
+      "domain": "sulforaplus.com",
+      "url": "https://www.sulforaplus.com/",
+      "stack": ["Shopify", "Liquid", "E-Commerce"]
+    },
+    {
+      "id": "oe-genuine-parts",
+      "year": "2026",
+      "title": "OE Genuine Parts",
+      "subtitle": "Automotive Genuine Parts Website",
+      "sector": "WordPress",
+      "domain": "oegenuineparts.com",
+      "url": "http://oegenuineparts.com/",
+      "stack": ["WordPress", "PHP", "JavaScript"]
+    },
+    {
+      "id": "cs-praxis",
+      "year": "2026",
+      "title": "CS Praxis",
+      "subtitle": "Consulting & Professional Services",
+      "sector": "WordPress",
+      "domain": "cspraxis.com",
+      "url": "https://www.cspraxis.com/",
+      "stack": ["WordPress", "PHP", "UI/UX"]
+    },
+    {
+      "id": "3owens",
+      "year": "2026",
+      "title": "3Owens",
+      "subtitle": "Business & Digital Presence Platform",
+      "sector": "WordPress",
+      "domain": "3owens.com",
+      "url": "https://3owens.com/",
+      "stack": ["WordPress", "Custom Theme", "PHP"]
+    },
+    {
+      "id": "projects-on-time",
+      "year": "2026",
+      "title": "Projects On Time Ltd.",
+      "subtitle": "Construction & Project Management Site",
+      "sector": "WordPress",
+      "domain": "projectsontimeltd.com",
+      "url": "https://projectsontimeltd.com/",
+      "stack": ["WordPress", "PHP", "Responsive"]
+    }
+  ]
+}

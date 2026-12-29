@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ankit Chauhan | Senior Developer &amp; Team Leader</title>
+  <meta name="description" content="Ankit Chauhan — Senior Developer &amp; Team Leader at Mobrilz with 4+ years of experience and 300+ websites delivered. I build beautiful, responsive, and fully functional websites using modern platforms and technologies." />
+
+  <!-- Custom SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2306070a'/%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='%23dab381' stroke-width='2.5' stroke-opacity='0.6'/%3E%3Cpath d='M18 45L27 19h4l9 26h-4.5l-2-6.2h-9L22.5 45H18zm7.6-10h6.8L29 24.4 25.6 35z' fill='%23f6f5f2'/%3E%3Ccircle cx='46' cy='41' r='4' fill='%23dab381'/%3E%3C/svg%3E" />
+
+  <!-- Google Fonts: Inter, Syne, Caveat, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body class="min-h-screen flex flex-col">
+  <!-- Particle Rain & Mouse Hover Background -->
+  <canvas id="bg-particles" aria-hidden="true"></canvas>
+  <div id="cursor-glow" aria-hidden="true"></div>
+
+  <!-- Top Scroll Progress Bar -->
+  <div id="scroll-progress"></div>
+
+  <!-- Skip to Content -->
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[120] focus:rounded-full focus:bg-[var(--ink-primary)] focus:text-[var(--surface-page)] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold">
+    Skip to main content
+  </a>
+
+  <!-- Sticky Pill Navbar -->
+  <header class="sticky top-0 left-0 w-full z-50 px-4 sm:px-6 lg:px-8 pt-4 pb-2">
+    <div class="mx-auto max-w-6xl flex items-center justify-between rounded-full nav-pill px-4 sm:px-5 py-2.5">
+      <!-- Custom Brand Logo -->
+      <a href="#home" class="flex items-center gap-2.5 group" aria-label="Ankit Chauhan Home">
+        <svg class="w-9 h-9 shrink-0 transition-transform duration-300 group-hover:scale-105" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="1.5" y="1.5" width="41" height="41" rx="12" fill="var(--surface-muted)" stroke="var(--accent)" stroke-opacity="0.55" stroke-width="1.5"/>
+          <path d="M12.5 30.5L18.5 13.5H21.8L27.8 30.5H24.6L23.2 26.2H17.1L15.7 30.5H12.5ZM18 23.5H22.3L20.15 16.9L18 23.5Z" fill="var(--ink-primary)"/>
+          <path d="M32.5 22.8C32.5 20.5 30.9 19 28.9 19C26.7 19 25.2 20.7 25.2 23.1C25.2 25.5 26.7 27.2 28.9 27.2C30.4 27.2 31.6 26.4 32.1 25.2" stroke="var(--accent)" stroke-width="2.1" stroke-linecap="round"/>
+          <circle cx="33.5" cy="14" r="2.2" fill="var(--accent)"/>
+        </svg>
+        <span class="font-display font-bold text-lg tracking-tight text-[var(--ink-primary)]">
+          Ankit<span class="text-[var(--accent)]">.</span>
+        </span>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav class="hidden md:flex items-center gap-1" aria-label="Main navigation">
+        <a href="#home" data-section="home" class="nav-link active px-3.5 py-1.5 rounded-full text-xs font-medium">Home</a>
+        <a href="#about" data-section="about" class="nav-link px-3.5 py-1.5 rounded-full text-xs font-medium">About</a>
+        <a href="#experience" data-section="experience" class="nav-link px-3.5 py-1.5 rounded-full text-xs font-medium">Experience</a>
+        <a href="#projects" data-section="projects" class="nav-link px-3.5 py-1.5 rounded-full text-xs font-medium">Projects</a>
+        <a href="#achievements" data-section="achievements" class="nav-link px-3.5 py-1.5 rounded-full text-xs font-medium">Milestones</a>
+      </nav>
+
+      <!-- Right Actions -->
+      <div class="flex items-center gap-2">
+        <a href="#contact" class="hidden sm:inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-semibold bg-[var(--ink-primary)] text-[var(--surface-page)] hover:opacity-90 transition">
+          Let's Talk
+        </a>
+        <button id="theme-toggle" type="button" aria-label="Toggle theme" class="w-9 h-9 rounded-full flex items-center justify-center border border-[var(--border-subtle)] bg-[var(--surface-muted)] text-[var(--ink-primary)] hover:border-[var(--accent)] transition cursor-pointer"></button>
+        <button id="mobile-menu-btn" type="button" aria-label="Open menu" class="md:hidden w-9 h-9 rounded-full flex items-center justify-center border border-[var(--border-subtle)] bg-[var(--surface-muted)] text-[var(--ink-primary)] cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden mx-auto max-w-6xl mt-2 rounded-2xl nav-pill p-3 flex flex-col gap-1">
+      <a href="#home" class="px-3.5 py-2 rounded-xl text-sm text-[var(--ink-primary)] hover:bg-[var(--surface-muted)]">Home</a>
+      <a href="#about" class="px-3.5 py-2 rounded-xl text-sm text-[var(--ink-primary)] hover:bg-[var(--surface-muted)]">About</a>
+      <a href="#experience" class="px-3.5 py-2 rounded-xl text-sm text-[var(--ink-primary)] hover:bg-[var(--surface-muted)]">Experience</a>
+      <a href="#projects" class="px-3.5 py-2 rounded-xl text-sm text-[var(--ink-primary)] hover:bg-[var(--surface-muted)]">Projects</a>
+      <a href="#achievements" class="px-3.5 py-2 rounded-xl text-sm text-[var(--ink-primary)] hover:bg-[var(--surface-muted)]">Milestones</a>
+      <a href="#contact" class="px-3.5 py-2 rounded-xl text-sm font-semibold text-[var(--accent)] hover:bg-[var(--surface-muted)]">Let's Talk</a>
+    </div>
+  </header>
+
+  <main id="main-content" class="flex-grow">
+    <!-- 1. HERO SECTION -->
+    <section id="home" class="relative overflow-hidden min-h-[calc(100vh-5.25rem)] flex items-center justify-center py-12 sm:py-16 bg-grid-pattern">
+      <div class="hero-glow"></div>
+
+      <div class="relative z-10 mx-auto max-w-6xl w-full px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <!-- Left Content -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--surface-card)] text-xs font-mono text-[var(--ink-muted)] reveal is-visible">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 pulse-dot"></span>
+              <span>Team Leader @ Mobrilz · 4+ Years Exp · 300+ Websites</span>
+            </div>
+
+            <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.06] text-[var(--ink-primary)] reveal is-visible reveal-delay-1">
+              Building Fast,<br />
+              Scalable Web Apps<span class="text-[var(--accent)]">.</span>
+            </h1>
+
+            <p class="text-base sm:text-lg leading-relaxed text-[var(--ink-muted)] max-w-2xl reveal is-visible reveal-delay-2">
+              I'm <strong class="text-[var(--ink-primary)] font-semibold">Ankit Chauhan</strong> — I build beautiful, responsive, and fully functional websites using modern platforms and technologies. I create custom digital experiences tailored to your ideas, goals, and business needs.
+            </p>
+
+            <!-- CTA Row -->
+            <div class="flex flex-wrap items-center gap-3.5 pt-2 reveal is-visible reveal-delay-3">
+              <a href="#contact" class="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold bg-[var(--ink-primary)] text-[var(--surface-page)] hover:opacity-90 transition shadow-lg">
+                Get in Touch
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </a>
+              <a href="#projects" class="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-medium border border-[var(--border-subtle)] bg-[var(--surface-card)] text-[var(--ink-primary)] hover:border-[var(--accent)] transition">
+                Explore Work (300+)
+                <svg class="w-4 h-4 text-[var(--accent)]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10"/></svg>
+              </a>
+            </div>
+
+            <!-- Tech Stack Strip -->
+            <div class="pt-4 border-t border-[var(--border-subtle)] flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-mono text-[var(--ink-muted)] reveal is-visible reveal-delay-3">
+              <span>Node.js &amp; Express</span>
+              <span class="text-[var(--accent)]">·</span>
+              <span>React &amp; Next.js</span>
+              <span class="text-[var(--accent)]">·</span>
+              <span>WordPress &amp; Plugins</span>
+              <span class="text-[var(--accent)]">·</span>
+              <span>Laravel &amp; PHP</span>
+            </div>
+          </div>
+
+          <!-- Right Portrait Card -->
+          <div class="lg:col-span-5 flex justify-center lg:justify-end reveal is-visible reveal-delay-2">
+            <div class="relative w-full max-w-[360px] animate-float">
+              <div class="absolute -inset-3 rounded-3xl bg-gradient-to-tr from-[var(--accent)]/25 via-transparent to-[var(--accent)]/10 blur-2xl pointer-events-none"></div>
+              <div class="relative surface-card rounded-3xl p-3 overflow-hidden">
+                <div class="relative rounded-2xl overflow-hidden aspect-[4/4.6] bg-[var(--surface-muted)]">
+                  <img
+                    src="https://ankitup20.vercel.app/asstes/home/Ankit.jpg"
+                    alt="Ankit Chauhan — Senior Developer and Team Leader"
+                    class="w-full h-full object-cover object-top"
+                  />
+                  <div class="absolute inset-0 bg-gradient-to-t from-[#06070a]/85 via-transparent to-transparent"></div>
+                  <div class="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-2">
+                    <div>
+                      <p class="font-display font-bold text-lg text-[#f6f5f2] leading-tight">Ankit Chauhan</p>
+                      <p class="text-xs font-mono text-[#dab381]">Senior Developer · Team Leader</p>
+                    </div>
+                    <span class="px-2.5 py-1 rounded-full text-[11px] font-mono bg-[#06070a]/80 border border-[#dab381]/40 text-[#f6f5f2] backdrop-blur-md">
+                      300+ Sites
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ABOUT SECTION -->
+    <section id="about" class="border-t border-[var(--border-subtle)] py-20 sm:py-28">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="mb-12 reveal">
+          <p class="text-xs font-mono uppercase tracking-[0.2em] text-[var(--accent)] mb-2">01 / Overview</p>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-[var(--ink-primary)]">
+            A Bit <span class="text-[var(--accent)]">About Me</span>
+          </h2>
+          <p class="text-sm sm:text-base text-[var(--ink-muted)] mt-2">
+            Building thoughtful digital experiences through maintainable code and strong engineering leadership.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-7 space-y-5 reveal">
+            <h3 class="font-display text-2xl sm:text-3xl font-bold text-[var(--ink-primary)]">
+              Hey, I'm <span class="text-[var(--accent)]">Ankit</span>.
+            </h3>
+            <p class="text-[var(--ink-muted)] leading-relaxed">
+              I'm a <strong class="text-[var(--ink-primary)]">Senior Developer</strong> with <strong class="text-[var(--ink-primary)]">4+ years of hands-on experience</strong> crafting high-performance web applications, custom platforms, and scalable digital products. Currently serving as a <strong class="text-[var(--ink-primary)]">Team Leader at Mobrilz Pvt. Ltd.</strong>, I guide engineering teams to turn complex client ideas into fast, reliable, production-ready websites.
+            </p>
+            <p class="text-[var(--ink-muted)] leading-relaxed">
+              Across my career, I have successfully designed, architected, and shipped <strong class="text-[var(--ink-primary)]">300+ websites</strong> spanning custom WordPress ecosystems, Node.js backends, React &amp; Next.js interfaces, Laravel platforms, and conversion-focused e-commerce stores.
+            </p>
+            <blockquote class="surface-card rounded-2xl p-5 border-l-2 border-l-[var(--accent)]">
+              <p class="font-script text-2xl sm:text-3xl text-[var(--ink-primary)] leading-snug">
+                “Software is not created just to work — it is engineered to scale, perform, and last.”
+              </p>
+              <footer class="mt-2 text-xs font-mono text-[var(--accent)]">— Ankit Chauhan</footer>
+            </blockquote>
+          </div>
+
+          <!-- Stats Cards -->
+          <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4 reveal reveal-delay-1">
+            <div class="surface-card rounded-2xl p-5 flex items-center justify-between">
+              <div>
+                <p class="text-xs font-mono uppercase tracking-wider text-[var(--ink-muted)]">Production Delivery</p>
+                <p class="font-display text-3xl font-extrabold text-[var(--ink-primary)] mt-1">300+</p>
+                <p class="text-xs text-[var(--ink-muted)] mt-0.5">Websites Built &amp; Shipped</p>
+              </div>
+              <span class="w-11 h-11 rounded-xl bg-[var(--accent-soft)] border border-[var(--accent-border)] flex items-center justify-center text-[var(--accent)] font-mono text-sm font-bold">WEB</span>
+            </div>
+
+            <div class="surface-card rounded-2xl p-5 flex items-center justify-between">
+              <div>
+                <p class="text-xs font-mono uppercase tracking-wider text-[var(--ink-muted)]">Current Leadership</p>
+                <p class="font-display text-2xl font-bold text-[var(--ink-primary)] mt-1">Team Leader</p>
+                <p class="text-xs text-[var(--accent)] font-mono mt-0.5">Mobrilz Pvt. Ltd.</p>
+              </div>
+              <span class="w-11 h-11 rounded-xl bg-[var(--accent-soft)] border border-[var(--accent-border)] flex items-center justify-center text-[var(--accent)] font-mono text-sm font-bold">TL</span>
+            </div>
+
+            <div class="surface-card rounded-2xl p-5 flex items-center justify-between sm:col-span-2 lg:col-span-1">
+              <div>
+                <p class="text-xs font-mono uppercase tracking-wider text-[var(--ink-muted)]">Industry Experience</p>
+                <p class="font-display text-3xl font-extrabold text-[var(--ink-primary)] mt-1">4+ Years</p>
+                <p class="text-xs text-[var(--ink-muted)] mt-0.5">Senior Full-Stack &amp; CMS Developer</p>
+              </div>
+              <span class="w-11 h-11 rounded-xl bg-[var(--accent-soft)] border border-[var(--accent-border)] flex items-center justify-center text-[var(--accent)] font-mono text-sm font-bold">4Y+</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. EXPERIENCE SECTION -->
+    <section id="experience" class="border-t border-[var(--border-subtle)] py-20 sm:py-28">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="mb-12 reveal">
+          <p class="text-xs font-mono uppercase tracking-[0.2em] text-[var(--accent)] mb-2">02 / Career</p>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-[var(--ink-primary)]">
+            Work <span class="text-[var(--accent)]">Experience</span>
+          </h2>
+          <p class="text-sm sm:text-base text-[var(--ink-muted)] mt-2">
+            Turning technical ideas into production-ready solutions through hands-on engineering and team leadership.
+          </p>
+        </div>
+
+        <!-- Company Highlight Card -->
+        <div class="surface-card rounded-2xl p-6 sm:p-8 mb-8 reveal">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-[var(--border-subtle)]">
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 rounded-2xl bg-[var(--accent-soft)] border border-[var(--accent-border)] flex items-center justify-center font-display font-extrabold text-[var(--accent)]">
+                MB
+              </div>
+              <div>
+                <div class="flex items-center gap-2.5">
+                  <h3 class="font-display text-xl sm:text-2xl font-bold text-[var(--ink-primary)]">Mobrilz Pvt. Ltd.</h3>
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">Active Role</span>
+                </div>
+                <p class="text-xs sm:text-sm font-mono text-[var(--ink-muted)] mt-0.5">Noida, India · Senior Developer &amp; Team Leader</p>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2 text-xs font-mono">
+              <span class="px-3 py-1.5 rounded-full bg-[var(--surface-muted)] border border-[var(--border-subtle)] text-[var(--ink-primary)]">300+ Production Sites</span>
+              <span class="px-3 py-1.5 rounded-full bg-[var(--surface-muted)] border border-[var(--border-subtle)] text-[var(--accent)]">4+ Years Experience</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-6">
+            <!-- Role 01 -->
+            <div class="rounded-2xl p-5 bg-[var(--surface-page)] border border-[var(--border-subtle)]">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-xs font-mono text-[var(--accent)]">01 / Current Role</span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-mono bg-[var(--accent-soft)] text-[var(--accent)]">Team Leader</span>
+              </div>
+              <h4 class="font-display text-lg font-bold text-[var(--ink-primary)] mb-2">Team Leader &amp; Senior Developer</h4>
+              <p class="text-sm text-[var(--ink-muted)] leading-relaxed mb-4">
+                Leading a team of web developers at Mobrilz Pvt. Ltd., owning architecture decisions, code quality, sprint execution, and end-to-end delivery of scalable client platforms across international markets.
+              </p>
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-[var(--surface-muted)] text-[var(--ink-muted)]">Team Leadership</span>
+                <span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-[var(--surface-muted)] text-[var(--ink-muted)]">Node.js</span>
+                <span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-[var(--surface-muted)] text-[var(--ink-muted)]">React / Next.js</span>
+                <span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-[var(--surface-muted)] text-[var(--ink-muted)]">WordPress Architecture</span>
+              </div>
+            </div>
+
+            <!-- Role 02 -->
+            <div class="rounded-2xl p-5 bg-[var(--surface-page)] border border-[var(--border-subtle)]">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-xs font-mono text-[var(--ink-muted)]">02 / 4+ Years Track</span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-mono bg-[var(--surface-muted)] text-[var(--ink-muted)]">Senior Dev</span>
+              </div>
+              <h4 class="font-display text-lg font-bold text-[var(--ink-primary)] mb-2">Senior Full-Stack &amp; CMS Developer</h4>
+              <p class="text-sm text-[var(--ink-muted)] leading-relaxed mb-4">
+                Designed, built, and shipped 300+ custom websites — ranging from bespoke WordPress themes, plugins, and WooCommerce stores to custom Laravel &amp; JavaScript web applications with third-party API integrations.
+              </p>
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-[var(--surface-muted)] text-[var(--ink-muted)]">PHP &amp; Laravel</span>
+                <span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-[var(--surface-muted)] text-[var(--ink-muted)]">WooCommerce</span>
+                <span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-[var(--surface-muted)] text-[var(--ink-muted)]">REST APIs</span>
+                <span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-[var(--surface-muted)] text-[var(--ink-muted)]">Core Web Vitals</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. CAPABILITIES & SHIPPED PROOF -->
+    <section id="skills" class="border-t border-[var(--border-subtle)] py-20 sm:py-28">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="mb-10 reveal">
+          <p class="text-xs font-mono uppercase tracking-[0.2em] text-[var(--accent)] mb-2">03 / Stack</p>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-[var(--ink-primary)]">
+            Capabilities &amp; <span class="text-[var(--accent)]">Shipped Proof</span>
+          </h2>
+          <p class="text-sm sm:text-base text-[var(--ink-muted)] mt-2 max-w-2xl">
+            From custom CMS architectures to full-stack Node.js applications, explore the technologies and engineering practices behind 300+ delivered sites.
+          </p>
+        </div>
+
+        <!-- Tabs -->
+        <div class="flex flex-wrap gap-2.5 mb-6 reveal">
+          <button type="button" class="cap-tab active px-4 py-2 rounded-full text-xs sm:text-sm font-medium cursor-pointer" data-cap="wordpress">WordPress &amp; CMS</button>
+          <button type="button" class="cap-tab px-4 py-2 rounded-full text-xs sm:text-sm font-medium cursor-pointer" data-cap="frontend">Frontend &amp; UI Engineering</button>
+          <button type="button" class="cap-tab px-4 py-2 rounded-full text-xs sm:text-sm font-medium cursor-pointer" data-cap="backend">Backend &amp; Node.js</button>
+          <button type="button" class="cap-tab px-4 py-2 rounded-full text-xs sm:text-sm font-medium cursor-pointer" data-cap="leadership">Team Leadership &amp; Delivery</button>
+        </div>
+
+        <!-- Active Tab Card -->
+        <div class="surface-card rounded-2xl p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start reveal">
+          <div class="lg:col-span-7 space-y-4">
+            <h3 id="cap-title" class="font-display text-2xl font-bold text-[var(--ink-primary)]">WordPress &amp; CMS Architecture</h3>
+            <p id="cap-summary" class="text-sm sm:text-base leading-relaxed text-[var(--ink-muted)]"></p>
+            <div id="cap-skills" class="flex flex-wrap gap-2 pt-2"></div>
+          </div>
+          <div class="lg:col-span-5 space-y-3">
+            <p class="text-xs font-mono uppercase tracking-wider text-[var(--ink-muted)]">Verified in Production</p>
+            <div id="cap-proof" class="space-y-2.5"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. SELECTED SHIPPED WORK & ARCHIVE LEDGER -->
+    <section id="projects" class="border-t border-[var(--border-subtle)] py-20 sm:py-28">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12 reveal">
+          <div>
+            <p class="text-xs font-mono uppercase tracking-[0.2em] text-[var(--accent)] mb-2">04 / Portfolio</p>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-[var(--ink-primary)]">
+              Selected <span class="text-[var(--accent)]">Shipped Work</span>
+            </h2>
+            <p class="text-sm sm:text-base text-[var(--ink-muted)] mt-2 max-w-2xl">
+              Featured builds &amp; sample portfolio showcase — engineered for speed, responsiveness, and longevity.
+            </p>
+          </div>
+          <span class="px-3 py-1.5 rounded-full text-xs font-mono border border-[var(--border-subtle)] bg-[var(--surface-card)] text-[var(--ink-muted)] self-start sm:self-auto">
+            300+ Total Websites Built
+          </span>
+        </div>
+
+        <!-- Featured Cards Grid (Populated from /api/projects) -->
+        <div id="featured-projects-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-14 reveal"></div>
+
+        <!-- Production Archive Ledger -->
+        <div class="surface-card rounded-2xl p-6 sm:p-8 mb-8 reveal">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-[var(--border-subtle)]">
+            <div>
+              <h3 class="font-display text-xl sm:text-2xl font-bold text-[var(--ink-primary)]">Production Archive Ledger</h3>
+              <p class="text-xs font-mono text-[var(--ink-muted)] mt-0.5">5 additional live builds · hover to highlight</p>
+            </div>
+            <span class="text-xs font-mono text-[var(--accent)]">Selected Samples</span>
+          </div>
+          <div id="archive-ledger-list" class="divide-y divide-transparent"></div>
+        </div>
+
+        <!-- Full Catalog Banner -->
+        <div class="surface-card rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5 reveal">
+          <div>
+            <p class="text-xs font-mono uppercase tracking-wider text-[var(--accent)] mb-1">Full Catalog</p>
+            <h3 class="font-display text-xl sm:text-2xl font-bold text-[var(--ink-primary)]">Explore all 10 live shipped projects</h3>
+            <p class="text-sm text-[var(--ink-muted)] mt-1">Filter by Shopify, WordPress, Laravel, Mobile App API, or Craft CMS.</p>
+          </div>
+          <button id="open-archive-btn" type="button" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold bg-[var(--ink-primary)] text-[var(--surface-page)] hover:opacity-90 transition shrink-0 cursor-pointer">
+            Browse Archive
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. MILESTONES & ACHIEVEMENTS -->
+    <section id="achievements" class="border-t border-[var(--border-subtle)] py-20 sm:py-28">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="mb-12 reveal">
+          <p class="text-xs font-mono uppercase tracking-[0.2em] text-[var(--accent)] mb-2">05 / Milestones</p>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-[var(--ink-primary)]">
+            Leadership &amp; <span class="text-[var(--accent)]">Achievements</span>
+          </h2>
+          <p class="text-sm sm:text-base text-[var(--ink-muted)] mt-2">
+            Four years of consistent production delivery, team mentorship, and full-stack craftsmanship.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 reveal">
+          <div class="surface-card rounded-2xl p-6 space-y-3">
+            <span class="inline-block px-2.5 py-1 rounded-full text-[11px] font-mono bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--accent-border)]">Delivery Milestone</span>
+            <h3 class="font-display text-xl font-bold text-[var(--ink-primary)]">300+ Websites Built &amp; Launched</h3>
+            <p class="text-sm text-[var(--ink-muted)] leading-relaxed">
+              Successfully engineered and deployed over 300 responsive, SEO-ready, and high-converting websites for diverse global businesses.
+            </p>
+          </div>
+
+          <div class="surface-card rounded-2xl p-6 space-y-3">
+            <span class="inline-block px-2.5 py-1 rounded-full text-[11px] font-mono bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">Leadership</span>
+            <h3 class="font-display text-xl font-bold text-[var(--ink-primary)]">Team Leader at Mobrilz Pvt. Ltd.</h3>
+            <p class="text-sm text-[var(--ink-muted)] leading-relaxed">
+              Leading frontend and backend developers, reviewing architecture, mentoring juniors, and ensuring pixel-accurate client deliveries.
+            </p>
+          </div>
+
+          <div class="surface-card rounded-2xl p-6 space-y-3">
+            <span class="inline-block px-2.5 py-1 rounded-full text-[11px] font-mono bg-[var(--surface-muted)] text-[var(--ink-primary)] border border-[var(--border-subtle)]">Engineering</span>
+            <h3 class="font-display text-xl font-bold text-[var(--ink-primary)]">4+ Years Senior Developer</h3>
+            <p class="text-sm text-[var(--ink-muted)] leading-relaxed">
+              Deep expertise across Node.js, React, Next.js, WordPress custom themes/plugins, Laravel, and modern web performance optimization.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. CONTACT SECTION -->
+    <section id="contact" class="border-t border-[var(--border-subtle)] py-20 sm:py-28">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="mb-12 reveal">
+          <p class="text-xs font-mono uppercase tracking-[0.2em] text-[var(--accent)] mb-2">06 / Contact</p>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-[var(--ink-primary)]">
+            Let's Work <span class="text-[var(--accent)]">Together</span>
+          </h2>
+          <p class="text-sm sm:text-base text-[var(--ink-muted)] mt-2">
+            Planning a custom website, web app, or need an experienced Team Leader? Send a quick note and I'll reply within 24 hours.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- Left Info -->
+          <div class="lg:col-span-5 space-y-4 reveal">
+            <div class="surface-card rounded-2xl p-5 space-y-3">
+              <p class="text-xs font-mono uppercase tracking-wider text-[var(--ink-muted)]">Direct Email</p>
+              <div class="flex items-center justify-between gap-2">
+                <a id="contact-email-text" href="mailto:ankitkrajput46@gmail.com" class="text-sm font-mono text-[var(--ink-primary)] hover:text-[var(--accent)] transition truncate">ankitkrajput46@gmail.com</a>
+                <button id="copy-email-btn" type="button" class="px-3 py-1 rounded-full text-xs font-mono border border-[var(--border-subtle)] bg-[var(--surface-muted)] text-[var(--accent)] hover:border-[var(--accent)] transition cursor-pointer shrink-0">
+                  Copy
+                </button>
+              </div>
+            </div>
+
+            <div class="surface-card rounded-2xl p-5 space-y-3">
+              <p class="text-xs font-mono uppercase tracking-wider text-[var(--ink-muted)]">Phone Number</p>
+              <div class="flex items-center justify-between gap-2">
+                <a id="contact-phone-text" href="tel:+919639563696" class="text-sm font-mono text-[var(--ink-primary)] hover:text-[var(--accent)] transition">9639563696</a>
+                <button id="copy-phone-btn" type="button" class="px-3 py-1 rounded-full text-xs font-mono border border-[var(--border-subtle)] bg-[var(--surface-muted)] text-[var(--accent)] hover:border-[var(--accent)] transition cursor-pointer shrink-0">
+                  Copy
+                </button>
+              </div>
+            </div>
+
+            <div class="surface-card rounded-2xl p-5 grid grid-cols-2 gap-4">
+              <div>
+                <p class="text-xs font-mono uppercase tracking-wider text-[var(--ink-muted)]">Current Role</p>
+                <p class="text-sm font-semibold text-[var(--ink-primary)] mt-1">Team Leader @ Mobrilz</p>
+              </div>
+              <div>
+                <p class="text-xs font-mono uppercase tracking-wider text-[var(--ink-muted)]">Availability</p>
+                <p class="text-sm font-semibold text-emerald-400 mt-1">Open for Projects</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Form -->
+          <div class="lg:col-span-7 surface-card rounded-2xl p-6 sm:p-8 reveal reveal-delay-1">
+            <div class="mb-5">
+              <h3 class="font-display text-xl font-bold text-[var(--ink-primary)]">How can I help?</h3>
+              <p class="text-xs text-[var(--ink-muted)] mt-0.5">I read every note personally</p>
+            </div>
+
+            <!-- Inquiry Pills -->
+            <div class="flex flex-wrap gap-2 mb-5">
+              <button type="button" class="inquiry-pill px-3.5 py-1.5 rounded-full text-xs font-medium cursor-pointer" data-inquiry="Full-Time / Leadership">Full-Time / Leadership</button>
+              <button type="button" class="inquiry-pill active px-3.5 py-1.5 rounded-full text-xs font-medium cursor-pointer" data-inquiry="Freelance Project">Freelance Project</button>
+              <button type="button" class="inquiry-pill px-3.5 py-1.5 rounded-full text-xs font-medium cursor-pointer" data-inquiry="Custom Web App">Custom Web App</button>
+              <button type="button" class="inquiry-pill px-3.5 py-1.5 rounded-full text-xs font-medium cursor-pointer" data-inquiry="General Inquiry">General Inquiry</button>
+            </div>
+
+            <form id="contact-form" class="space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="contact-name" class="block text-xs font-mono text-[var(--ink-muted)] mb-1.5">Your Name</label>
+                  <input id="contact-name" type="text" required placeholder="John Doe" class="w-full rounded-xl px-4 py-2.5 text-sm bg-[var(--surface-page)] border border-[var(--border-subtle)] text-[var(--ink-primary)] focus:outline-none focus:border-[var(--accent)] transition" />
+                </div>
+                <div>
+                  <label for="contact-email" class="block text-xs font-mono text-[var(--ink-muted)] mb-1.5">Email Address</label>
+                  <input id="contact-email" type="email" required placeholder="john@company.com" class="w-full rounded-xl px-4 py-2.5 text-sm bg-[var(--surface-page)] border border-[var(--border-subtle)] text-[var(--ink-primary)] focus:outline-none focus:border-[var(--accent)] transition" />
+                </div>
+              </div>
+
+              <div>
+                <div class="flex items-center justify-between mb-1.5">
+                  <label for="contact-brief" class="block text-xs font-mono text-[var(--ink-muted)]">Project Brief</label>
+                  <span id="brief-count" class="text-xs font-mono text-[var(--ink-muted)]">0 / 500</span>
+                </div>
+                <textarea id="contact-brief" rows="4" maxlength="500" required placeholder="Tell me about your website, timeline, and goals..." class="w-full rounded-xl px-4 py-2.5 text-sm bg-[var(--surface-page)] border border-[var(--border-subtle)] text-[var(--ink-primary)] focus:outline-none focus:border-[var(--accent)] transition resize-none"></textarea>
+              </div>
+
+              <div id="form-status" class="hidden"></div>
+
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2">
+                <span class="text-xs font-mono text-[var(--ink-muted)]">Typical reply within 24 hours</span>
+                <button id="submit-btn" type="submit" class="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full text-sm font-semibold bg-[var(--ink-primary)] text-[var(--surface-page)] hover:opacity-90 transition cursor-pointer">
+                  Send Brief
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER (Exact Reference Design with Interactive Snowman Builder, Snow Wave, IST Clock & Waving Avatar) -->
+  <footer id="site-footer" class="relative bg-[#09090b] text-[var(--ink-primary)] border-t border-[var(--border-subtle)] pt-20 sm:pt-28 pb-16 overflow-hidden transition-colors duration-300 select-none">
+    <!-- Footer Snow Accumulation & Landing Canvas -->
+    <canvas id="footer-snow-canvas" aria-hidden="true" class="pointer-events-none absolute inset-0 w-full h-full z-10"></canvas>
+
+    <!-- Top Ambient Blur -->
+    <div aria-hidden="true" class="absolute -top-24 left-1/2 -translate-x-1/2 w-[38rem] h-[16rem] bg-white/[0.04] blur-3xl rounded-full pointer-events-none"></div>
+
+    <!-- Giant Watermark Text -->
+    <div aria-hidden="true" class="pointer-events-none select-none absolute inset-x-0 bottom-5 sm:bottom-3 flex items-center justify-center overflow-hidden px-4 py-1">
+      <span class="font-display text-[12vw] sm:text-[10vw] font-extrabold uppercase tracking-[0.14em] leading-[1.1] text-white/[0.04] whitespace-nowrap">
+        Ankit
+      </span>
+    </div>
+
+    <!-- Dynamic Interactive Snowmen Layer (Built by Clicking / Holding in Footer) -->
+    <div id="footer-snowmen-layer" class="pointer-events-none absolute inset-x-0 bottom-0 h-56 z-20 overflow-visible"></div>
+
+    <!-- Subtle Hint for Interactive Snowman Builder -->
+    <div id="snowman-hint" class="pointer-events-none absolute left-1/2 -translate-x-1/2 bottom-12 z-20 text-[10px] font-mono text-neutral-500/80 tracking-wider uppercase transition-opacity duration-500">
+      Left-click hold &amp; drag left/right to roll snowball · release near snowman to stack
+    </div>
+
+    <div class="relative z-20 max-w-4xl mx-auto px-4 sm:px-6 text-center">
+      <div class="mb-7">
+        <a href="#home" class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-white hover:opacity-85 transition-opacity">
+          Ankit Chauhan
+        </a>
+        <p class="mt-2 text-sm text-neutral-400 font-sans">
+          Senior Developer &amp; Team Leader @ Mobrilz
+        </p>
+      </div>
+
+      <!-- Circular Quick Action Buttons -->
+      <div class="flex flex-wrap items-center gap-3 justify-center mb-10">
+        <a href="tel:+919639563696" aria-label="Call 9639563696" title="Call 9639563696" class="inline-flex items-center justify-center transition-all duration-200 hover:-translate-y-0.5 border border-neutral-800 bg-[#0e0f12] text-neutral-400 hover:text-white hover:border-[#dab381] w-10 h-10 rounded-full">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+        </a>
+        <a href="mailto:ankitkrajput46@gmail.com" aria-label="Email ankitkrajput46@gmail.com" title="Email ankitkrajput46@gmail.com" class="inline-flex items-center justify-center transition-all duration-200 hover:-translate-y-0.5 border border-neutral-800 bg-[#0e0f12] text-neutral-400 hover:text-white hover:border-[#dab381] w-10 h-10 rounded-full">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </a>
+        <a href="#projects" aria-label="Projects" title="View Projects" class="inline-flex items-center justify-center transition-all duration-200 hover:-translate-y-0.5 border border-neutral-800 bg-[#0e0f12] text-neutral-400 hover:text-white hover:border-[#dab381] w-10 h-10 rounded-full">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+        </a>
+      </div>
+
+      <!-- Bottom Row -->
+      <div class="pt-7 border-t border-neutral-800/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-400">
+        <p class="font-mono uppercase tracking-[0.18em] text-[11px] tabular-nums">
+          End of the line · <span id="footer-ist-time" class="text-neutral-300">--:-- IST</span>
+        </p>
+        <p class="font-light">&copy; 2026 Ankit Chauhan. Crafted with care.</p>
+        <a href="#home" class="inline-flex items-center gap-1.5 text-neutral-400 hover:text-white transition-colors">
+          Back to top
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- Bottom-Right Glowing Swaying Snowman -> Opens WhatsApp (9639563696) -->
+    <div class="hidden lg:flex flex-col items-end absolute right-6 bottom-0 z-20 select-none">
+      <a href="https://wa.me/919639563696" target="_blank" rel="noopener noreferrer" class="mb-1 mr-4 rounded-xl rounded-br-xs border border-neutral-800 bg-[#0e0f12]/95 backdrop-blur-md px-3 py-1.5 font-mono text-[11px] text-neutral-200 shadow-lg whitespace-nowrap flex items-center gap-2 hover:border-[#25D366] transition-colors">
+        <span class="w-1.5 h-1.5 rounded-full bg-[#25D366] shrink-0"></span>
+        <span>WhatsApp · 9639563696 ↗</span>
+      </a>
+      <a href="https://wa.me/919639563696" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp 9639563696" title="Chat on WhatsApp (9639563696)" class="relative w-24 h-32 cursor-pointer hover:scale-105 transition-transform animate-snowman block">
+        <svg viewBox="0 0 120 160" class="w-full h-full drop-shadow-[0_0_14px_rgba(255,255,255,0.45)]" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="waSnowGrad" cx="40%" cy="35%" r="65%">
+              <stop offset="0%" stop-color="#ffffff"/>
+              <stop offset="75%" stop-color="#eef2ff"/>
+              <stop offset="100%" stop-color="#dbeafe"/>
+            </radialGradient>
+          </defs>
+          <!-- Stick Arms -->
+          <path d="M36 86 L12 68 M22 76 L16 64" stroke="#5c3a21" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M84 86 L108 68 M98 76 L104 64" stroke="#5c3a21" stroke-width="3.2" stroke-linecap="round"/>
+          <!-- Bottom Snowball -->
+          <circle cx="60" cy="126" r="28" fill="url(#waSnowGrad)"/>
+          <!-- Middle Snowball -->
+          <circle cx="60" cy="84" r="22" fill="url(#waSnowGrad)"/>
+          <!-- Head Snowball -->
+          <circle cx="60" cy="48" r="16" fill="url(#waSnowGrad)"/>
+          <!-- Coal Buttons -->
+          <circle cx="60" cy="76" r="2.6" fill="#09090b"/>
+          <circle cx="60" cy="86" r="2.6" fill="#09090b"/>
+          <circle cx="60" cy="96" r="2.6" fill="#09090b"/>
+          <!-- Blue Eyes -->
+          <circle cx="54" cy="44" r="2.3" fill="#1e3a8a"/>
+          <circle cx="66" cy="44" r="2.3" fill="#1e3a8a"/>
+          <!-- Orange Dot Nose -->
+          <circle cx="60" cy="49" r="2.4" fill="#f97316"/>
+          <!-- Soft Light-Blue Smile -->
+          <rect x="52" y="54" width="16" height="4" rx="2" fill="#c7d2fe"/>
+          <!-- Black Top Hat with Red Band -->
+          <rect x="42" y="31" width="36" height="5" rx="2" fill="#18181b"/>
+          <rect x="47" y="13" width="26" height="18" rx="2" fill="#09090b"/>
+          <rect x="47" y="27.5" width="26" height="3.5" fill="#dc2626"/>
+        </svg>
+      </a>
+    </div>
+
+    <!-- Wavy Snow Ground Layer -->
+    <div aria-hidden="true" class="pointer-events-none select-none absolute inset-x-0 bottom-0 z-10 overflow-hidden">
+      <svg viewBox="0 0 1440 70" preserveAspectRatio="none" class="w-full h-10 sm:h-12 block">
+        <path d="M0,40 C240,10 480,60 720,34 C960,8 1200,52 1440,26 L1440,70 L0,70 Z" fill="rgba(226, 232, 240, 0.16)"/>
+        <path d="M0,48 C300,22 600,66 920,38 C1160,18 1320,48 1440,38 L1440,70 L0,70 Z" fill="rgba(248, 250, 252, 0.24)"/>
+        <path d="M0,48 C300,22 600,66 920,38 C1160,18 1320,48 1440,38" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.4"/>
+      </svg>
+    </div>
+  </footer>
+
+  <!-- CASE STUDY MODAL -->
+  <div id="case-study-modal" class="hidden fixed inset-0 z-[110] modal-backdrop flex items-center justify-center p-4">
+    <div class="surface-card rounded-3xl max-w-xl w-full p-6 sm:p-8 relative max-h-[90vh] overflow-y-auto">
+      <button id="close-case-modal" type="button" aria-label="Close modal" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-[var(--surface-muted)] border border-[var(--border-subtle)] flex items-center justify-center text-[var(--ink-primary)] hover:border-[var(--accent)] cursor-pointer">✕</button>
+      <p id="modal-category" class="text-xs font-mono text-[var(--accent)] uppercase tracking-wider mb-2"></p>
+      <h3 id="modal-title" class="font-display text-2xl sm:text-3xl font-bold text-[var(--ink-primary)] mb-1"></h3>
+      <p id="modal-subtitle" class="text-sm font-medium text-[var(--accent)] mb-4"></p>
+      <p id="modal-description" class="text-sm leading-relaxed text-[var(--ink-muted)] mb-5"></p>
+      <div class="mb-5">
+        <p class="text-xs font-mono uppercase tracking-wider text-[var(--ink-primary)] mb-2.5">Engineering Highlights</p>
+        <ul id="modal-highlights" class="space-y-2"></ul>
+      </div>
+      <div id="modal-tags" class="flex flex-wrap gap-2 mb-6"></div>
+      <a id="modal-live-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold bg-[var(--ink-primary)] text-[var(--surface-page)] hover:opacity-90 transition">
+        Visit Live Site ↗
+      </a>
+    </div>
+  </div>
+
+  <!-- FULL ARCHIVE MODAL -->
+  <div id="archive-modal" class="hidden fixed inset-0 z-[110] modal-backdrop flex items-center justify-center p-4">
+    <div class="surface-card rounded-3xl max-w-4xl w-full p-6 sm:p-8 relative max-h-[90vh] overflow-y-auto">
+      <button id="close-archive-modal" type="button" aria-label="Close archive" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-[var(--surface-muted)] border border-[var(--border-subtle)] flex items-center justify-center text-[var(--ink-primary)] hover:border-[var(--accent)] cursor-pointer">✕</button>
+      <p class="text-xs font-mono uppercase tracking-wider text-[var(--accent)] mb-1">Project Archive</p>
+      <h3 class="font-display text-2xl sm:text-3xl font-bold text-[var(--ink-primary)] mb-4">All 10 Live Shipped Projects</h3>
+
+      <div class="flex flex-wrap gap-2 mb-6">
+        <button type="button" class="archive-filter-btn cap-tab active px-3.5 py-1.5 rounded-full text-xs font-mono cursor-pointer" data-filter="all">All</button>
+        <button type="button" class="archive-filter-btn cap-tab px-3.5 py-1.5 rounded-full text-xs font-mono cursor-pointer" data-filter="Shopify">Shopify</button>
+        <button type="button" class="archive-filter-btn cap-tab px-3.5 py-1.5 rounded-full text-xs font-mono cursor-pointer" data-filter="WordPress">WordPress</button>
+        <button type="button" class="archive-filter-btn cap-tab px-3.5 py-1.5 rounded-full text-xs font-mono cursor-pointer" data-filter="Laravel">Laravel</button>
+        <button type="button" class="archive-filter-btn cap-tab px-3.5 py-1.5 rounded-full text-xs font-mono cursor-pointer" data-filter="API">Mobile App API</button>
+        <button type="button" class="archive-filter-btn cap-tab px-3.5 py-1.5 rounded-full text-xs font-mono cursor-pointer" data-filter="Craft CMS">Craft CMS</button>
+      </div>
+
+      <div id="archive-modal-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </div>
+  </div>
+
+  <script src="/js/main.js"></script>
+</body>
+</html>
