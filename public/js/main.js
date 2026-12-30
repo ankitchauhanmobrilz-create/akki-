@@ -116,6 +116,15 @@ document.addEventListener('DOMContentLoaded', () => {
       const F_BIN = 10;
       let fBins = new Array(Math.ceil(fw / F_BIN) + 1).fill(5);
 
+      // HTML5 Canvas Water Ripple Effect (throttled + offscreen pause + reduced motion)
+      const prefersReducedFooter = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let waterRipples = [];
+      let wPointerX = null;
+      let wPointerY = null;
+      let lastRippleSpawn = 0;
+      let footerVisible = true;
+      let footerRafId = null;
+
       const fResize = () => {
         fw = footerCanvas.width = footerEl.clientWidth;
         fh = footerCanvas.height = footerEl.clientHeight;
@@ -284,9 +293,27 @@ document.addEventListener('DOMContentLoaded', () => {
         heldBall = { x, y, radius: 8, dragDist: 0, nearIdx: -1 };
       };
 
+      const spawnFooterWaterRipple = (x, y, force) => {
+        if (prefersReducedFooter) return;
+        const now = performance.now();
+        if (!force && now - lastRippleSpawn < 45) return;
+        lastRippleSpawn = now;
+        wPointerX = x;
+        wPointerY = y;
+        waterRipples.push({
+          x,
+          y,
+          r: 6,
+          maxR: 62 + Math.random() * 26,
+          alpha: 0.48
+        });
+        if (waterRipples.length > 26) waterRipples.shift();
+      };
+
       const onPointerMove = (e) => {
-        if (!heldBall) return;
         const { x, y } = getLocalCoords(e);
+        spawnFooterWaterRipple(x, y, false);
+        if (!heldBall) return;
         const distMoved = Math.hypot(x - heldBall.x, y - heldBall.y);
         heldBall.dragDist += distMoved;
         heldBall.x = x;
@@ -354,7 +381,20 @@ document.addEventListener('DOMContentLoaded', () => {
       };
 
       footerEl.addEventListener('mousedown', onPointerDown);
-      footerEl.addEventListener('mousemove', onPointerMove);
+      footerEl.addEventListener('mousemove', onPointerMove, { passive: true });
+      footerEl.addEventListener('mouseleave', () => { wPointerX = null; wPointerY = null; });
+      footerEl.addEventListener('touchstart', (e) => {
+        if (e.touches[0]) {
+          const { x, y } = getLocalCoords(e);
+          spawnFooterWaterRipple(x, y, true);
+        }
+      }, { passive: true });
+      footerEl.addEventListener('touchmove', (e) => {
+        if (e.touches[0]) {
+          const { x, y } = getLocalCoords(e);
+          spawnFooterWaterRipple(x, y, false);
+        }
+      }, { passive: true });
       window.addEventListener('mouseup', onPointerUp);
 
       function drawDhanushAndArrow() {
@@ -498,6 +538,67 @@ document.addEventListener('DOMContentLoaded', () => {
       function animateFooterSnow(t) {
         fCtx.clearRect(0, 0, fw, fh);
 
+        // 0. Dark Water Surface + Gentle Ambient Waves + Mouse/Touch Ripples
+        fCtx.save();
+        const wGrad = fCtx.createLinearGradient(0, 0, 0, fh);
+        wGrad.addColorStop(0, 'rgba(11, 14, 20, 0.18)');
+        wGrad.addColorStop(0.55, 'rgba(15, 32, 48, 0.34)');
+        wGrad.addColorStop(1, 'rgba(7, 15, 24, 0.65)');
+        fCtx.fillStyle = wGrad;
+        fCtx.fillRect(0, 0, fw, fh);
+
+        const wTime = (t || 0) * 0.0016;
+        [0.28, 0.56, 0.82].forEach((lvl, idx) => {
+          const baseY = fh * lvl;
+          fCtx.beginPath();
+          for (let wx = 0; wx <= fw; wx += 18) {
+            let wy = baseY + Math.sin(wx * 0.012 + wTime + idx * 1.6) * (4 + idx * 1.2);
+            if (wPointerX !== null && wPointerY !== null) {
+              const dist = Math.hypot(wx - wPointerX, baseY - wPointerY);
+              if (dist < 130) {
+                wy += ((130 - dist) / 130) * 10 * Math.sin(dist * 0.07 - wTime * 3);
+              }
+            }
+            if (wx === 0) fCtx.moveTo(wx, wy);
+            else fCtx.lineTo(wx, wy);
+          }
+          fCtx.strokeStyle = idx === 1 ? 'rgba(201, 162, 39, 0.16)' : 'rgba(147, 197, 253, 0.16)';
+          fCtx.lineWidth = 1.2;
+          fCtx.stroke();
+        });
+
+        if (!prefersReducedFooter) {
+          if (wPointerX !== null && wPointerY !== null) {
+            const glow = fCtx.createRadialGradient(wPointerX, wPointerY, 4, wPointerX, wPointerY, 90);
+            glow.addColorStop(0, 'rgba(201, 162, 39, 0.16)');
+            glow.addColorStop(0.5, 'rgba(56, 189, 248, 0.1)');
+            glow.addColorStop(1, 'rgba(0, 0, 0, 0)');
+            fCtx.fillStyle = glow;
+            fCtx.beginPath();
+            fCtx.arc(wPointerX, wPointerY, 90, 0, Math.PI * 2);
+            fCtx.fill();
+          }
+
+          waterRipples = waterRipples.filter((rp) => rp.alpha > 0.02 && rp.r < rp.maxR);
+          for (const rp of waterRipples) {
+            rp.r += 1.5;
+            rp.alpha *= 0.95;
+            fCtx.strokeStyle = `rgba(186, 230, 253, ${rp.alpha})`;
+            fCtx.lineWidth = 1.4;
+            fCtx.beginPath();
+            fCtx.ellipse(rp.x, rp.y, rp.r, rp.r * 0.52, 0, 0, Math.PI * 2);
+            fCtx.stroke();
+            if (rp.r > 14) {
+              fCtx.strokeStyle = `rgba(201, 162, 39, ${rp.alpha * 0.55})`;
+              fCtx.lineWidth = 1.0;
+              fCtx.beginPath();
+              fCtx.ellipse(rp.x, rp.y, rp.r * 0.58, rp.r * 0.3, 0, 0, Math.PI * 2);
+              fCtx.stroke();
+            }
+          }
+        }
+        fCtx.restore();
+
         // 1. Accumulated snow mound along footer bottom
         fCtx.fillStyle = 'rgba(248, 250, 252, 0.22)';
         fCtx.beginPath();
@@ -588,9 +689,32 @@ document.addEventListener('DOMContentLoaded', () => {
           fCtx.stroke();
         }
 
-        requestAnimationFrame(animateFooterSnow);
+        if (footerVisible && !prefersReducedFooter) {
+          footerRafId = requestAnimationFrame(animateFooterSnow);
+        }
       }
-      requestAnimationFrame(animateFooterSnow);
+
+      if ('IntersectionObserver' in window) {
+        const fObserver = new IntersectionObserver(
+          (entries) => {
+            footerVisible = entries[0].isIntersecting;
+            if (footerVisible && !prefersReducedFooter && !footerRafId) {
+              footerRafId = requestAnimationFrame(animateFooterSnow);
+            } else if (!footerVisible && footerRafId) {
+              cancelAnimationFrame(footerRafId);
+              footerRafId = null;
+            }
+          },
+          { threshold: 0.04 }
+        );
+        fObserver.observe(footerEl);
+      }
+
+      if (prefersReducedFooter) {
+        animateFooterSnow(0);
+      } else {
+        footerRafId = requestAnimationFrame(animateFooterSnow);
+      }
     }
 
     function animateParticles() {
@@ -745,21 +869,21 @@ document.addEventListener('DOMContentLoaded', () => {
     frontend: {
       title: 'Frontend & Shopify Engineering',
       summary:
-        'Crafting responsive, high-conversion user interfaces and Shopify storefronts with crisp typography, fluid micro-interactions, and accessible component architectures.',
+        'Crafting responsive, high conversion user interfaces and Shopify storefronts with crisp typography, fluid micro interactions, and accessible component architectures.',
       skills: ['Shopify & Liquid', 'React.js & Next.js', 'JavaScript (ES6+)', 'Tailwind CSS', 'HTML5 & CSS3', 'Responsive UI/UX'],
       proof: ['All Modern Rugs', 'SulforaPlus', 'Plescort', '3Owens']
     },
     backend: {
       title: 'Backend, Laravel & Mobile App APIs',
       summary:
-        'Architecting reliable server-side applications, Laravel platforms, Node.js services, and RESTful APIs powering web and mobile apps.',
+        'Architecting reliable server side applications, Laravel platforms, Node.js services, and RESTful APIs powering web and mobile apps.',
       skills: ['Node.js & Express', 'Laravel & PHP', 'Mobile App REST APIs', 'MySQL & MongoDB', 'Auth & Security', 'API Integrations'],
       proof: ['AFS Joints (Laravel)', 'NovaCell (Mobile API)', 'Plescort (Craft CMS)', 'CS Praxis']
     },
     wordpress: {
       title: 'WordPress & CMS Architecture',
       summary:
-        'Over 300+ websites delivered — from bespoke WordPress themes and plugins to Craft CMS and high-speed business portals.',
+        'Over 300+ websites delivered — from bespoke WordPress themes and plugins to Craft CMS and high speed business portals.',
       skills: ['WordPress', 'Craft CMS & Twig', 'Custom Themes & Plugins', 'WooCommerce', 'Core Web Vitals', 'Technical SEO'],
       proof: ['The Drone Guy Network', 'OE Genuine Parts', 'CS Praxis', 'Projects On Time Ltd.']
     },
@@ -768,7 +892,7 @@ document.addEventListener('DOMContentLoaded', () => {
       summary:
         'Leading engineering squads at Mobrilz Pvt. Ltd., conducting code reviews, mentoring developers, and shipping client projects on tight timelines.',
       skills: ['Team Leading @ Mobrilz', 'Sprint Planning', 'Code Reviews', 'Client Architecture', 'Git & CI/CD', 'QA & Performance'],
-      proof: ['300+ Live Websites', 'Mobrilz Pvt. Ltd.', '4+ Years Experience', 'End-to-End Delivery']
+      proof: ['300+ Live Websites', 'Mobrilz Pvt. Ltd.', '4+ Years Experience', 'End to End Delivery']
     }
   };
 
@@ -818,59 +942,296 @@ document.addEventListener('DOMContentLoaded', () => {
       const res = await fetch('/api/projects');
       if (!res.ok) throw new Error('Failed to load projects');
       projectsStore = await res.json();
-      renderFeaturedProjects(projectsStore.featured || []);
+      const pageGrid = document.getElementById('projects-page-grid');
+      if (pageGrid) {
+        const archiveAsCards = (projectsStore.archive || []).map((a) => ({
+          id: a.id,
+          category: a.sector || 'WordPress',
+          year: a.year || '2026',
+          title: a.title,
+          subtitle: `${a.subtitle} · ${a.sector || 'WordPress'}`,
+          description: `Production ${a.sector || 'WordPress'} website built for ${a.title} (${a.domain}) with responsive UI, fast performance, and clean architecture.`,
+          domain: a.domain,
+          url: a.url,
+          image: a.image || 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80',
+          tags: a.stack || ['WordPress', 'PHP'],
+          highlights: [
+            `Custom ${a.sector || 'WordPress'} build tailored for ${a.title}.`,
+            'Responsive cross device layout and fast page load speeds.',
+            'Clean code structure and production SEO optimization.'
+          ]
+        }));
+        const allProjects = [...(projectsStore.featured || []), ...archiveAsCards];
+        projectsStore.allForModal = allProjects;
+        renderProjectsGrid(allProjects, pageGrid);
+      } else {
+        renderFeaturedProjects(projectsStore.featured || []);
+      }
       renderArchiveLedger(projectsStore.archive || []);
     } catch (err) {
       console.error(err);
     }
   }
 
-  function renderFeaturedProjects(list) {
-    const grid = document.getElementById('featured-projects-grid');
-    if (!grid) return;
+  function renderProjectsGrid(list, gridEl) {
+    if (!gridEl || !list.length) return;
+    const canHover = window.matchMedia('(hover: hover)').matches;
 
-    grid.innerHTML = list
-      .map(
-        (p, idx) => `
-      <article class="project-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between ${idx === 0 ? 'lg:col-span-2' : ''}">
-        <div>
-          <div class="flex items-center justify-between gap-3 mb-4">
-            <span class="px-2.5 py-1 rounded-full text-[11px] font-mono uppercase tracking-wider border border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent)]">
-              ${p.category}
-            </span>
-            <span class="text-xs font-mono text-[var(--ink-muted)]">${p.year}</span>
-          </div>
-          <h3 class="font-display text-2xl sm:text-3xl font-bold text-[var(--ink-primary)] mb-1.5">${p.title}</h3>
-          <p class="text-sm font-medium text-[var(--accent)] mb-3">${p.subtitle}</p>
-          <p class="text-sm leading-relaxed text-[var(--ink-muted)] mb-5">${p.description}</p>
-          <div class="flex flex-wrap gap-2 mb-6">
-            ${(p.tags || [])
-              .map(
-                (t) =>
-                  `<span class="px-2.5 py-1 rounded-md text-xs font-mono bg-[var(--surface-muted)] text-[var(--ink-muted)] border border-[var(--border-subtle)]">${t}</span>`
-              )
-              .join('')}
-          </div>
-        </div>
-        <div class="pt-4 border-t border-[var(--border-subtle)] flex flex-wrap items-center justify-between gap-3">
-          <span class="text-xs font-mono text-[var(--ink-muted)] truncate max-w-[200px]">${p.domain}</span>
-          <div class="flex items-center gap-2.5">
-            <button type="button" data-case-id="${p.id}" class="case-study-btn px-3.5 py-1.5 rounded-full text-xs font-medium border border-[var(--border-subtle)] bg-[var(--surface-muted)] hover:border-[var(--accent)] text-[var(--ink-primary)] transition cursor-pointer">
-              View Case Study
-            </button>
-            <a href="${p.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[var(--ink-primary)] text-[var(--surface-page)] hover:opacity-90 transition">
-              Live
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10"/></svg>
-            </a>
-          </div>
-        </div>
-      </article>`
-      )
+    gridEl.innerHTML = list
+      .map((p) => {
+        const chips = (p.tags || [])
+          .map((t) => `<span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-white/[0.05] text-neutral-300 border border-white/[0.08]">${t}</span>`)
+          .join('');
+        const imgSrc = p.image || 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80';
+        return `
+        <div class="grv-card-slot">
+          <article class="grv-card">
+            <div class="grv-card-preview">
+              <img src="${imgSrc}" alt="${p.title} preview" loading="lazy" />
+            </div>
+            <div class="grv-card-body">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-4">
+                  <span class="px-2.5 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider border border-[#c9a227]/45 bg-[#c9a227]/12 text-[#c9a227]">
+                    ${p.category}
+                  </span>
+                  <span class="text-xs font-mono text-[var(--ink-muted)]">${p.year}</span>
+                </div>
+                <h3 class="font-display text-xl font-extrabold text-[var(--ink-primary)] mb-1.5 leading-snug">${p.title}</h3>
+                <p class="text-xs font-semibold text-[#c9a227] mb-3">${p.subtitle}</p>
+                <p class="text-xs sm:text-[13px] leading-relaxed text-[var(--ink-muted)] mb-4 line-clamp-3">${p.description}</p>
+                <div class="flex flex-wrap gap-1.5 mb-5">${chips}</div>
+              </div>
+              <div>
+                <div class="h-px bg-[var(--border-subtle)] mb-3.5"></div>
+                <div class="flex items-center justify-between gap-2 flex-wrap">
+                  <span class="text-[11px] font-mono text-[var(--ink-muted)] truncate max-w-[110px]" title="${p.domain}">${p.domain}</span>
+                  <div class="flex items-center gap-1.5">
+                    <button type="button" data-case-id="${p.id}" class="case-study-btn px-2.5 py-1 rounded-full text-[11px] font-medium border border-[var(--border-subtle)] text-[var(--ink-primary)] hover:border-[#c9a227] hover:text-[#c9a227] transition cursor-pointer">
+                      View Case Study
+                    </button>
+                    <a href="${p.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-[11px] font-semibold bg-white text-[#0b0b0b] hover:opacity-90 transition">
+                      Live &#8599;
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>`;
+      })
       .join('');
 
-    grid.querySelectorAll('.case-study-btn').forEach((btn) => {
+    gridEl.querySelectorAll('.case-study-btn').forEach((btn) => {
       btn.addEventListener('click', () => openCaseStudyModal(btn.dataset.caseId));
     });
+
+    if (!canHover) {
+      gridEl.querySelectorAll('.grv-card').forEach((card) => {
+        card.addEventListener('click', (e) => {
+          if (e.target.closest('a, button')) return;
+          card.classList.toggle('is-preview-open');
+        });
+      });
+    }
+  }
+
+  function renderFeaturedProjects(list) {
+    const track = document.getElementById('featured-projects-grid');
+    const viewport = document.getElementById('grv-slider-viewport');
+    const prevBtn = document.getElementById('grv-prev-btn');
+    const nextBtn = document.getElementById('grv-next-btn');
+    const dotsWrap = document.getElementById('grv-slider-dots');
+    if (!track || !viewport || !list.length) return;
+
+    const total = list.length;
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const canHover = window.matchMedia('(hover: hover)').matches;
+
+    function getVisibleCount() {
+      if (window.innerWidth <= 640) return 1;
+      if (window.innerWidth <= 1120) return 2;
+      return 3;
+    }
+
+    function createCardHTML(p) {
+      const chips = (p.tags || [])
+        .map((t) => `<span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-white/[0.05] text-neutral-300 border border-white/[0.08]">${t}</span>`)
+        .join('');
+      const imgSrc = p.image || 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80';
+
+      return `
+        <div class="grv-card-slot">
+          <article class="grv-card">
+            <div class="grv-card-preview">
+              <img src="${imgSrc}" alt="${p.title} preview" loading="lazy" />
+            </div>
+            <div class="grv-card-body">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-4">
+                  <span class="px-2.5 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider border border-[#c9a227]/45 bg-[#c9a227]/12 text-[#c9a227]">
+                    ${p.category}
+                  </span>
+                  <span class="text-xs font-mono text-[var(--ink-muted)]">${p.year}</span>
+                </div>
+                <h3 class="font-display text-xl font-extrabold text-[var(--ink-primary)] mb-1.5 leading-snug">${p.title}</h3>
+                <p class="text-xs font-semibold text-[#c9a227] mb-3">${p.subtitle}</p>
+                <p class="text-xs sm:text-[13px] leading-relaxed text-[var(--ink-muted)] mb-4 line-clamp-3">${p.description}</p>
+                <div class="flex flex-wrap gap-1.5 mb-5">${chips}</div>
+              </div>
+              <div>
+                <div class="h-px bg-[var(--border-subtle)] mb-3.5"></div>
+                <div class="flex items-center justify-between gap-2 flex-wrap">
+                  <span class="text-[11px] font-mono text-[var(--ink-muted)] truncate max-w-[110px]" title="${p.domain}">${p.domain}</span>
+                  <div class="flex items-center gap-1.5">
+                    <button type="button" data-case-id="${p.id}" class="case-study-btn px-2.5 py-1 rounded-full text-[11px] font-medium border border-[var(--border-subtle)] text-[var(--ink-primary)] hover:border-[#c9a227] hover:text-[#c9a227] transition cursor-pointer">
+                      View Case Study
+                    </button>
+                    <a href="${p.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-[11px] font-semibold bg-white text-[#0b0b0b] hover:opacity-90 transition">
+                      Live &#8599;
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      `;
+    }
+
+    let visibleCount = getVisibleCount();
+    let cloneCount = Math.min(visibleCount, total);
+    let currentIndex = 0;
+    let offsetX = 0;
+    let isPaused = false;
+    let sliderRafId = null;
+
+    function buildTrack() {
+      visibleCount = getVisibleCount();
+      cloneCount = Math.min(visibleCount, total);
+      // Duplicate cards for seamless continuous infinite loop
+      const items = [...list, ...list];
+
+      track.innerHTML = items.map(createCardHTML).join('');
+      track.classList.add('is-instant');
+      offsetX = 0;
+      track.style.transform = 'translate3d(0px, 0, 0)';
+      renderDots();
+
+      track.querySelectorAll('.case-study-btn').forEach((btn) => {
+        btn.addEventListener('click', () => openCaseStudyModal(btn.dataset.caseId));
+      });
+
+      if (!canHover) {
+        track.querySelectorAll('.grv-card').forEach((card) => {
+          card.addEventListener('click', (e) => {
+            if (e.target.closest('a, button')) return;
+            card.classList.toggle('is-preview-open');
+          });
+        });
+      }
+    }
+
+    function getStepWidth() {
+      const slot = track.querySelector('.grv-card-slot');
+      if (!slot) return 0;
+      const gap = parseFloat(getComputedStyle(track).gap) || 0;
+      return slot.getBoundingClientRect().width + gap;
+    }
+
+    function renderDots() {
+      if (!dotsWrap) return;
+      dotsWrap.innerHTML = list
+        .map((_, i) => `<button type="button" class="grv-dot" data-dot="${i}" aria-label="Slide ${i + 1}"></button>`)
+        .join('');
+      dotsWrap.querySelectorAll('.grv-dot').forEach((dot) => {
+        dot.addEventListener('click', () => {
+          const step = getStepWidth();
+          currentIndex = Number(dot.dataset.dot);
+          offsetX = currentIndex * step;
+          track.classList.remove('is-instant');
+          track.style.transform = `translate3d(${-offsetX}px, 0, 0)`;
+          setTimeout(() => track.classList.add('is-instant'), 580);
+          updateDots();
+        });
+      });
+      updateDots();
+    }
+
+    function updateDots() {
+      if (!dotsWrap) return;
+      const step = getStepWidth();
+      const idx = step > 0 ? Math.round(offsetX / step) % total : 0;
+      dotsWrap.querySelectorAll('.grv-dot').forEach((dot, i) => {
+        dot.classList.toggle('is-active', i === idx);
+      });
+    }
+
+    function goTo(delta) {
+      const step = getStepWidth();
+      if (!step) return;
+      const loopWidth = total * step;
+      offsetX += delta * step;
+      if (offsetX >= loopWidth) offsetX -= loopWidth;
+      if (offsetX < 0) offsetX += loopWidth;
+      track.classList.remove('is-instant');
+      track.style.transform = `translate3d(${-offsetX}px, 0, 0)`;
+      setTimeout(() => track.classList.add('is-instant'), 580);
+      updateDots();
+    }
+
+    viewport.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') goTo(-1);
+      if (e.key === 'ArrowRight') goTo(1);
+    });
+
+    let touchStartX = 0;
+    let isSwiping = false;
+    viewport.addEventListener('touchstart', (e) => {
+      touchStartX = e.touches[0].clientX;
+      isSwiping = true;
+      isPaused = true;
+    }, { passive: true });
+    viewport.addEventListener('touchend', (e) => {
+      if (!isSwiping) return;
+      isSwiping = false;
+      const diff = e.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(diff) > 45) goTo(diff < 0 ? 1 : -1);
+      isPaused = false;
+    }, { passive: true });
+
+    // Continuous smooth autoplay (pauses immediately on hover)
+    function animateSlider() {
+      if (!prefersReduced && !isPaused) {
+        const step = getStepWidth();
+        const loopWidth = total * step;
+        if (loopWidth > 0) {
+          offsetX += 1.45; // faster smooth continuous glide
+          if (offsetX >= loopWidth) {
+            offsetX -= loopWidth;
+          }
+          track.style.transform = `translate3d(${-offsetX}px, 0, 0)`;
+          updateDots();
+        }
+      }
+      sliderRafId = requestAnimationFrame(animateSlider);
+    }
+
+    viewport.addEventListener('mouseenter', () => { isPaused = true; });
+    viewport.addEventListener('mouseleave', () => { isPaused = false; });
+
+    let resizeTimer;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        if (getVisibleCount() !== visibleCount) buildTrack();
+      }, 150);
+    });
+
+    buildTrack();
+    if (!prefersReduced && !sliderRafId) {
+      sliderRafId = requestAnimationFrame(animateSlider);
+    }
   }
 
   function renderArchiveLedger(list) {
@@ -905,7 +1266,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const closeCaseModal = document.getElementById('close-case-modal');
 
   function openCaseStudyModal(id) {
-    const project = (projectsStore.featured || []).find((p) => p.id === id);
+    const pool = projectsStore.allForModal || projectsStore.featured || [];
+    const project = pool.find((p) => p.id === id);
     if (!project || !caseModal) return;
     document.getElementById('modal-category').textContent = `${project.category} · ${project.year}`;
     document.getElementById('modal-title').textContent = project.title;
@@ -1091,14 +1453,16 @@ document.addEventListener('DOMContentLoaded', () => {
     if (devNoteText) devNoteText.textContent = devNotes[noteIdx];
   });
 
-  // 8. Contact Form Inquiry Pills, Char Counter & Node.js POST /api/contact
+  // 8. Contact Form Inquiry Pills, Char Counter & Web3Forms Submission
   let selectedInquiry = 'Freelance Project';
   const inquiryPills = document.querySelectorAll('.inquiry-pill');
+  const inquiryInput = document.getElementById('contact-inquiry-input');
   inquiryPills.forEach((pill) => {
     pill.addEventListener('click', () => {
       inquiryPills.forEach((p) => p.classList.remove('active'));
       pill.classList.add('active');
       selectedInquiry = pill.dataset.inquiry || pill.textContent.trim();
+      if (inquiryInput) inquiryInput.value = selectedInquiry;
     });
   });
 
@@ -1115,30 +1479,34 @@ document.addEventListener('DOMContentLoaded', () => {
 
   contactForm?.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const name = document.getElementById('contact-name').value;
-    const email = document.getElementById('contact-email').value;
-    const brief = briefInput.value;
+    if (inquiryInput) inquiryInput.value = selectedInquiry;
+
+    const formData = new FormData(contactForm);
+    formData.set('access_key', '5f17876d-6d57-4959-9cf8-6868acf4ac73');
 
     submitBtn.disabled = true;
     submitBtn.textContent = 'Sending...';
     formStatus.className = 'hidden text-sm rounded-xl px-4 py-3';
 
     try {
-      const res = await fetch('/api/contact', {
+      const response = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, email, inquiryType: selectedInquiry, brief })
+        body: formData
       });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.message || 'Something went wrong');
+      const data = await response.json();
 
-      formStatus.textContent = data.message;
-      formStatus.className =
-        'text-sm rounded-xl px-4 py-3 border border-emerald-500/30 bg-emerald-500/10 text-emerald-400';
-      contactForm.reset();
-      if (briefCount) briefCount.textContent = '0 / 500';
+      if (response.ok && data.success) {
+        formStatus.textContent = 'Thank you! Your message has been received. I will contact you within 24 hours.';
+        formStatus.className =
+          'text-sm rounded-xl px-4 py-3 border border-emerald-500/30 bg-emerald-500/10 text-emerald-400';
+        contactForm.reset();
+        if (inquiryInput) inquiryInput.value = selectedInquiry;
+        if (briefCount) briefCount.textContent = '0 / 500';
+      } else {
+        throw new Error(data.message || 'Could not send message. Please try again.');
+      }
     } catch (err) {
-      formStatus.textContent = err.message;
+      formStatus.textContent = err.message || 'Something went wrong. Please try again.';
       formStatus.className =
         'text-sm rounded-xl px-4 py-3 border border-red-500/30 bg-red-500/10 text-red-400';
     } finally {

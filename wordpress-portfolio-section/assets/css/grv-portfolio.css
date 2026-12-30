@@ -1,0 +1,505 @@
+/* ==========================================================================
+   GRV Portfolio Slider & Animated Water Footer
+   Scoped with .grv-* classes for safe use in any WordPress theme.
+   ========================================================================== */
+
+:root {
+  --grv-bg: #0b0b0b;
+  --grv-card: #111111;
+  --grv-card-elevated: #171717;
+  --grv-border: rgba(255, 255, 255, 0.09);
+  --grv-border-hover: rgba(201, 162, 39, 0.55);
+  --grv-gold: #c9a227;
+  --grv-gold-soft: rgba(201, 162, 39, 0.12);
+  --grv-text: #f5f5f5;
+  --grv-muted: #9ca3af;
+  --grv-gap: 20px;
+  --grv-visible: 4; /* 4 desktop, 2 tablet, 1 mobile */
+  --grv-font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/* --------------------------------------------------------------------------
+   1. Portfolio Section & Header
+   -------------------------------------------------------------------------- */
+.grv-portfolio-section {
+  background-color: var(--grv-bg);
+  color: var(--grv-text);
+  font-family: var(--grv-font);
+  padding: 80px 0 64px;
+  position: relative;
+  overflow-x: clip; /* Prevents horizontal scrollbar without clipping vertical hover previews */
+}
+
+.grv-container {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.grv-header-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.grv-eyebrow {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--grv-gold);
+  margin-bottom: 10px;
+}
+
+.grv-title {
+  margin: 0;
+  font-size: clamp(28px, 4vw, 44px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  color: var(--grv-text);
+}
+
+.grv-subtitle {
+  margin: 10px 0 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--grv-muted);
+  max-width: 560px;
+}
+
+.grv-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.grv-nav-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 1px solid var(--grv-border);
+  background: var(--grv-card);
+  color: var(--grv-text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: border-color 0.25s ease, background-color 0.25s ease, transform 0.2s ease, color 0.25s ease;
+}
+
+.grv-nav-btn:hover {
+  border-color: var(--grv-gold);
+  color: var(--grv-gold);
+  background: var(--grv-card-elevated);
+  transform: translateY(-2px);
+}
+
+/* --------------------------------------------------------------------------
+   2. Slider Viewport & Track (Non-clipping top headroom for Hover Preview)
+   -------------------------------------------------------------------------- */
+.grv-slider-viewport {
+  position: relative;
+  /* Extra top space lets the preview image rise 130px above the card cleanly */
+  padding-top: 150px;
+  margin-top: -110px;
+  padding-bottom: 16px;
+  overflow-x: hidden;
+  overflow-y: visible;
+  outline: none;
+  touch-action: pan-y;
+}
+
+.grv-slider-track {
+  display: flex;
+  gap: var(--grv-gap);
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.grv-slider-track.is-instant {
+  transition: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   3. Project Card & Rising Preview Image
+   -------------------------------------------------------------------------- */
+.grv-card-slot {
+  flex: 0 0 calc((100% - (var(--grv-visible) - 1) * var(--grv-gap)) / var(--grv-visible));
+  position: relative;
+  box-sizing: border-box;
+}
+
+.grv-card {
+  position: relative;
+  height: 100%;
+  border-radius: 18px;
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Hidden Preview Image behind the card by default */
+.grv-card-preview {
+  position: absolute;
+  top: 12px;
+  left: 14px;
+  right: 14px;
+  height: 155px;
+  border-radius: 14px;
+  overflow: hidden;
+  z-index: 1; /* Behind .grv-card-body (z-index: 2) */
+  border: 1px solid rgba(201, 162, 39, 0.35);
+  background: #0e0e0e;
+  box-shadow: 0 18px 40px -10px rgba(0, 0, 0, 0.85);
+  opacity: 0;
+  transform: translateY(24px) scale(0.94) rotate(0deg);
+  transition:
+    transform 0.48s cubic-bezier(0.22, 1.2, 0.36, 1),
+    opacity 0.32s ease;
+  pointer-events: none;
+}
+
+.grv-card-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Card Foreground Face */
+.grv-card-body {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: linear-gradient(180deg, #141414 0%, #0f0f0f 100%);
+  border: 1px solid var(--grv-border);
+  border-radius: 18px;
+  padding: 22px;
+  box-sizing: border-box;
+  box-shadow: 0 12px 32px -18px rgba(0, 0, 0, 0.8);
+  transition: border-color 0.3s ease, box-shadow 0.35s ease;
+}
+
+/* Desktop Hover Effect (@media hover: hover) */
+@media (hover: hover) {
+  .grv-card:hover {
+    transform: translateY(-4px);
+    z-index: 20;
+  }
+
+  .grv-card:hover .grv-card-body {
+    border-color: var(--grv-border-hover);
+    box-shadow: 0 24px 48px -18px rgba(0, 0, 0, 0.9), 0 0 28px -10px rgba(201, 162, 39, 0.25);
+  }
+
+  .grv-card:hover .grv-card-preview {
+    opacity: 1;
+    transform: translateY(-136px) scale(1.03) rotate(-1.5deg);
+    transition-delay: 45ms; /* Subtle inertia */
+  }
+}
+
+/* Touch / Mobile Tap Fallback (@media hover: none) */
+@media (hover: none) {
+  .grv-card.is-preview-open .grv-card-preview {
+    position: relative;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 150px;
+    margin-bottom: 12px;
+    opacity: 1;
+    transform: none;
+    z-index: 3;
+  }
+}
+
+/* Card Internal Layout */
+.grv-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.grv-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--grv-gold);
+  border: 1px solid rgba(201, 162, 39, 0.4);
+  background: var(--grv-gold-soft);
+}
+
+.grv-year {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--grv-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.grv-card-title {
+  margin: 0 0 6px;
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+  color: var(--grv-text);
+}
+
+.grv-card-subtitle {
+  margin: 0 0 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--grv-gold);
+}
+
+.grv-card-desc {
+  margin: 0 0 16px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--grv-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.grv-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+
+.grv-chip {
+  font-size: 11px;
+  font-weight: 500;
+  color: #d1d5db;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--grv-border);
+  padding: 4px 9px;
+  border-radius: 6px;
+}
+
+.grv-card-divider {
+  height: 1px;
+  background: var(--grv-border);
+  margin-bottom: 14px;
+}
+
+.grv-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.grv-domain {
+  font-size: 12px;
+  color: var(--grv-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 115px;
+}
+
+.grv-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.grv-btn-outline,
+.grv-btn-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: opacity 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.grv-btn-outline {
+  color: var(--grv-text);
+  border: 1px solid var(--grv-border);
+  background: transparent;
+}
+
+.grv-btn-outline:hover {
+  border-color: var(--grv-gold);
+  color: var(--grv-gold);
+}
+
+.grv-btn-live {
+  color: #0b0b0b;
+  background: #ffffff;
+  border: 1px solid #ffffff;
+}
+
+.grv-btn-live:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+/* Pagination Dots */
+.grv-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 26px;
+}
+
+.grv-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  border: none;
+  padding: 0;
+  background: rgba(255, 255, 255, 0.2);
+  cursor: pointer;
+  transition: width 0.25s ease, background-color 0.25s ease;
+}
+
+.grv-dot.is-active {
+  width: 24px;
+  background: var(--grv-gold);
+}
+
+/* --------------------------------------------------------------------------
+   4. Animated Water Footer
+   -------------------------------------------------------------------------- */
+.grv-water-footer {
+  position: relative;
+  background: #07090c;
+  color: var(--grv-text);
+  font-family: var(--grv-font);
+  border-top: 1px solid var(--grv-border);
+  padding: 72px 24px 36px;
+  overflow: hidden;
+}
+
+.grv-water-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.grv-footer-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 1200px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.grv-footer-logo {
+  display: inline-block;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--grv-text);
+  text-decoration: none;
+}
+
+.grv-footer-tagline {
+  margin: 8px 0 24px;
+  font-size: 14px;
+  color: var(--grv-muted);
+}
+
+.grv-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px 28px;
+  margin-bottom: 36px;
+}
+
+.grv-footer-links a {
+  color: #d1d5db;
+  text-decoration: none;
+  font-size: 13.5px;
+  transition: color 0.2s ease;
+}
+
+.grv-footer-links a:hover {
+  color: var(--grv-gold);
+}
+
+.grv-footer-bottom {
+  padding-top: 24px;
+  border-top: 1px solid var(--grv-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-size: 12.5px;
+  color: var(--grv-muted);
+}
+
+.grv-back-top {
+  color: var(--grv-gold);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+/* --------------------------------------------------------------------------
+   5. Responsive Breakpoints (4 Desktop -> 2 Tablet -> 1 Mobile)
+   -------------------------------------------------------------------------- */
+@media (max-width: 1080px) {
+  :root {
+    --grv-visible: 2;
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --grv-visible: 1;
+    --grv-gap: 14px;
+  }
+
+  .grv-portfolio-section {
+    padding: 56px 0 48px;
+  }
+
+  .grv-slider-viewport {
+    padding-top: 24px;
+    margin-top: 0;
+  }
+
+  .grv-footer-bottom {
+    justify-content: center;
+    text-align: center;
+  }
+}
+
+/* Respect Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .grv-slider-track,
+  .grv-card,
+  .grv-card-preview {
+    transition: none !important;
+  }
+}

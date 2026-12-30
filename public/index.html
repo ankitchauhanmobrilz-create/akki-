@@ -5,6 +5,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ankit Chauhan | Senior Developer &amp; Team Leader</title>
   <meta name="description" content="Ankit Chauhan — Senior Developer &amp; Team Leader at Mobrilz with 4+ years of experience and 300+ websites delivered. I build beautiful, responsive, and fully functional websites using modern platforms and technologies." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="http://localhost:3000/" />
+  <meta property="og:title" content="Ankit Chauhan | Senior Developer &amp; Team Leader" />
+  <meta property="og:description" content="4+ years experience, Team Leader @ Mobrilz, 300+ websites shipped across Shopify, WordPress, Laravel, Node.js, and Craft CMS." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://ankitup20.vercel.app/asstes/home/Ankit.jpg" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Ankit Chauhan",
+      "jobTitle": "Senior Developer & Team Leader",
+      "worksFor": { "@type": "Organization", "name": "Mobrilz Pvt. Ltd." },
+      "email": "mailto:ankitkrajput46@gmail.com",
+      "telephone": "+919639563696",
+      "url": "http://localhost:3000/"
+    }
+  </script>
 
   <!-- Custom SVG Favicon -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2306070a'/%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='%23dab381' stroke-width='2.5' stroke-opacity='0.6'/%3E%3Cpath d='M18 45L27 19h4l9 26h-4.5l-2-6.2h-9L22.5 45H18zm7.6-10h6.8L29 24.4 25.6 35z' fill='%23f6f5f2'/%3E%3Ccircle cx='46' cy='41' r='4' fill='%23dab381'/%3E%3C/svg%3E" />
@@ -49,16 +67,16 @@
 
       <!-- Desktop Nav Links -->
       <nav class="hidden md:flex items-center gap-1" aria-label="Main navigation">
-        <a href="#home" data-section="home" class="nav-link active px-3.5 py-1.5 rounded-full text-xs font-medium">Home</a>
-        <a href="#about" data-section="about" class="nav-link px-3.5 py-1.5 rounded-full text-xs font-medium">About</a>
-        <a href="#experience" data-section="experience" class="nav-link px-3.5 py-1.5 rounded-full text-xs font-medium">Experience</a>
-        <a href="#projects" data-section="projects" class="nav-link px-3.5 py-1.5 rounded-full text-xs font-medium">Projects</a>
-        <a href="#achievements" data-section="achievements" class="nav-link px-3.5 py-1.5 rounded-full text-xs font-medium">Milestones</a>
+        <a href="/" data-route="/" class="nav-link active px-3.5 py-1.5 rounded-full text-xs font-medium">Home</a>
+        <a href="/about" data-route="/about" class="nav-link px-3.5 py-1.5 rounded-full text-xs font-medium">About</a>
+        <a href="/experience" data-route="/experience" class="nav-link px-3.5 py-1.5 rounded-full text-xs font-medium">Experience</a>
+        <a href="/projects" data-route="/projects" class="nav-link px-3.5 py-1.5 rounded-full text-xs font-medium">Projects</a>
+        <a href="/contact" data-route="/contact" class="nav-link px-3.5 py-1.5 rounded-full text-xs font-medium">Contact</a>
       </nav>
 
       <!-- Right Actions -->
       <div class="flex items-center gap-2">
-        <a href="#contact" class="hidden sm:inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-semibold bg-[var(--ink-primary)] text-[var(--surface-page)] hover:opacity-90 transition">
+        <a href="/contact" class="hidden sm:inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-semibold bg-[var(--ink-primary)] text-[var(--surface-page)] hover:opacity-90 transition">
           Let's Talk
         </a>
         <button id="theme-toggle" type="button" aria-label="Toggle theme" class="w-9 h-9 rounded-full flex items-center justify-center border border-[var(--border-subtle)] bg-[var(--surface-muted)] text-[var(--ink-primary)] hover:border-[var(--accent)] transition cursor-pointer"></button>
@@ -70,12 +88,11 @@
 
     <!-- Mobile Dropdown Menu -->
     <div id="mobile-menu" class="hidden md:hidden mx-auto max-w-6xl mt-2 rounded-2xl nav-pill p-3 flex flex-col gap-1">
-      <a href="#home" class="px-3.5 py-2 rounded-xl text-sm text-[var(--ink-primary)] hover:bg-[var(--surface-muted)]">Home</a>
-      <a href="#about" class="px-3.5 py-2 rounded-xl text-sm text-[var(--ink-primary)] hover:bg-[var(--surface-muted)]">About</a>
-      <a href="#experience" class="px-3.5 py-2 rounded-xl text-sm text-[var(--ink-primary)] hover:bg-[var(--surface-muted)]">Experience</a>
-      <a href="#projects" class="px-3.5 py-2 rounded-xl text-sm text-[var(--ink-primary)] hover:bg-[var(--surface-muted)]">Projects</a>
-      <a href="#achievements" class="px-3.5 py-2 rounded-xl text-sm text-[var(--ink-primary)] hover:bg-[var(--surface-muted)]">Milestones</a>
-      <a href="#contact" class="px-3.5 py-2 rounded-xl text-sm font-semibold text-[var(--accent)] hover:bg-[var(--surface-muted)]">Let's Talk</a>
+      <a href="/" class="px-3.5 py-2 rounded-xl text-sm font-semibold text-[var(--accent)] hover:bg-[var(--surface-muted)]">Home</a>
+      <a href="/about" class="px-3.5 py-2 rounded-xl text-sm text-[var(--ink-primary)] hover:bg-[var(--surface-muted)]">About</a>
+      <a href="/experience" class="px-3.5 py-2 rounded-xl text-sm text-[var(--ink-primary)] hover:bg-[var(--surface-muted)]">Experience</a>
+      <a href="/projects" class="px-3.5 py-2 rounded-xl text-sm text-[var(--ink-primary)] hover:bg-[var(--surface-muted)]">Projects</a>
+      <a href="/contact" class="px-3.5 py-2 rounded-xl text-sm text-[var(--ink-primary)] hover:bg-[var(--surface-muted)]">Contact</a>
     </div>
   </header>
 
@@ -174,10 +191,10 @@
               Hey, I'm <span class="text-[var(--accent)]">Ankit</span>.
             </h3>
             <p class="text-[var(--ink-muted)] leading-relaxed">
-              I'm a <strong class="text-[var(--ink-primary)]">Senior Developer</strong> with <strong class="text-[var(--ink-primary)]">4+ years of hands-on experience</strong> crafting high-performance web applications, custom platforms, and scalable digital products. Currently serving as a <strong class="text-[var(--ink-primary)]">Team Leader at Mobrilz Pvt. Ltd.</strong>, I guide engineering teams to turn complex client ideas into fast, reliable, production-ready websites.
+              I'm a <strong class="text-[var(--ink-primary)]">Senior Developer</strong> with <strong class="text-[var(--ink-primary)]">4+ years of hands on experience</strong> crafting high-performance web applications, custom platforms, and scalable digital products. Currently serving as a <strong class="text-[var(--ink-primary)]">Team Leader at Mobrilz Pvt. Ltd.</strong>, I guide engineering teams to turn complex client ideas into fast, reliable, production ready websites.
             </p>
             <p class="text-[var(--ink-muted)] leading-relaxed">
-              Across my career, I have successfully designed, architected, and shipped <strong class="text-[var(--ink-primary)]">300+ websites</strong> spanning custom WordPress ecosystems, Node.js backends, React &amp; Next.js interfaces, Laravel platforms, and conversion-focused e-commerce stores.
+              Across my career, I have successfully designed, architected, and shipped <strong class="text-[var(--ink-primary)]">300+ websites</strong> spanning custom WordPress ecosystems, Node.js backends, React &amp; Next.js interfaces, Laravel platforms, and conversion focused ecommerce stores.
             </p>
             <blockquote class="surface-card rounded-2xl p-5 border-l-2 border-l-[var(--accent)]">
               <p class="font-script text-2xl sm:text-3xl text-[var(--ink-primary)] leading-snug">
@@ -211,7 +228,7 @@
               <div>
                 <p class="text-xs font-mono uppercase tracking-wider text-[var(--ink-muted)]">Industry Experience</p>
                 <p class="font-display text-3xl font-extrabold text-[var(--ink-primary)] mt-1">4+ Years</p>
-                <p class="text-xs text-[var(--ink-muted)] mt-0.5">Senior Full-Stack &amp; CMS Developer</p>
+                <p class="text-xs text-[var(--ink-muted)] mt-0.5">Senior Full Stack &amp; CMS Developer</p>
               </div>
               <span class="w-11 h-11 rounded-xl bg-[var(--accent-soft)] border border-[var(--accent-border)] flex items-center justify-center text-[var(--accent)] font-mono text-sm font-bold">4Y+</span>
             </div>
@@ -229,7 +246,7 @@
             Work <span class="text-[var(--accent)]">Experience</span>
           </h2>
           <p class="text-sm sm:text-base text-[var(--ink-muted)] mt-2">
-            Turning technical ideas into production-ready solutions through hands-on engineering and team leadership.
+            Turning technical ideas into production ready solutions through hands on engineering and team leadership.
           </p>
         </div>
 
@@ -263,7 +280,7 @@
               </div>
               <h4 class="font-display text-lg font-bold text-[var(--ink-primary)] mb-2">Team Leader &amp; Senior Developer</h4>
               <p class="text-sm text-[var(--ink-muted)] leading-relaxed mb-4">
-                Leading a team of web developers at Mobrilz Pvt. Ltd., owning architecture decisions, code quality, sprint execution, and end-to-end delivery of scalable client platforms across international markets.
+                Leading a team of web developers at Mobrilz Pvt. Ltd., owning architecture decisions, code quality, sprint execution, and end to end delivery of scalable client platforms across international markets.
               </p>
               <div class="flex flex-wrap gap-1.5">
                 <span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-[var(--surface-muted)] text-[var(--ink-muted)]">Team Leadership</span>
@@ -279,9 +296,9 @@
                 <span class="text-xs font-mono text-[var(--ink-muted)]">02 / 4+ Years Track</span>
                 <span class="px-2 py-0.5 rounded-full text-[10px] font-mono bg-[var(--surface-muted)] text-[var(--ink-muted)]">Senior Dev</span>
               </div>
-              <h4 class="font-display text-lg font-bold text-[var(--ink-primary)] mb-2">Senior Full-Stack &amp; CMS Developer</h4>
+              <h4 class="font-display text-lg font-bold text-[var(--ink-primary)] mb-2">Senior Full Stack &amp; CMS Developer</h4>
               <p class="text-sm text-[var(--ink-muted)] leading-relaxed mb-4">
-                Designed, built, and shipped 300+ custom websites — ranging from bespoke WordPress themes, plugins, and WooCommerce stores to custom Laravel &amp; JavaScript web applications with third-party API integrations.
+                Designed, built, and shipped 300+ custom websites — ranging from bespoke WordPress themes, plugins, and WooCommerce stores to custom Laravel &amp; JavaScript web applications with third party API integrations.
               </p>
               <div class="flex flex-wrap gap-1.5">
                 <span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-[var(--surface-muted)] text-[var(--ink-muted)]">PHP &amp; Laravel</span>
@@ -304,7 +321,7 @@
             Capabilities &amp; <span class="text-[var(--accent)]">Shipped Proof</span>
           </h2>
           <p class="text-sm sm:text-base text-[var(--ink-muted)] mt-2 max-w-2xl">
-            From custom CMS architectures to full-stack Node.js applications, explore the technologies and engineering practices behind 300+ delivered sites.
+            From custom CMS architectures to full stack Node.js applications, explore the technologies and engineering practices behind 300+ delivered sites.
           </p>
         </div>
 
@@ -331,33 +348,39 @@
       </div>
     </section>
 
-    <!-- 5. SELECTED SHIPPED WORK & ARCHIVE LEDGER -->
-    <section id="projects" class="border-t border-[var(--border-subtle)] py-20 sm:py-28">
-      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12 reveal">
+    <!-- 5. PORTFOLIO / OUR PROJECTS SLIDER & ARCHIVE LEDGER -->
+    <section id="projects" class="border-t border-[var(--border-subtle)] py-20 sm:py-28 overflow-x-clip">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 reveal">
           <div>
-            <p class="text-xs font-mono uppercase tracking-[0.2em] text-[var(--accent)] mb-2">04 / Portfolio</p>
+            <p class="text-xs font-mono uppercase tracking-[0.2em] text-[#c9a227] mb-2">04 / Portfolio</p>
             <h2 class="font-display text-3xl sm:text-4xl font-bold text-[var(--ink-primary)]">
-              Selected <span class="text-[var(--accent)]">Shipped Work</span>
+              Our <span class="text-[#c9a227]">Projects</span>
             </h2>
             <p class="text-sm sm:text-base text-[var(--ink-muted)] mt-2 max-w-2xl">
-              Featured builds &amp; sample portfolio showcase — engineered for speed, responsiveness, and longevity.
+              Featured builds &amp; live platforms — engineered for speed, responsiveness, and longevity.
             </p>
           </div>
-          <span class="px-3 py-1.5 rounded-full text-xs font-mono border border-[var(--border-subtle)] bg-[var(--surface-card)] text-[var(--ink-muted)] self-start sm:self-auto">
-            300+ Total Websites Built
-          </span>
+          <div class="flex items-center gap-3 self-start sm:self-auto">
+            <span class="hidden sm:inline-block px-3 py-1.5 rounded-full text-xs font-mono border border-[var(--border-subtle)] bg-[var(--surface-card)] text-[var(--ink-muted)]">
+              300+ Total Websites Built
+            </span>
+          </div>
         </div>
 
-        <!-- Featured Cards Grid (Populated from /api/projects) -->
-        <div id="featured-projects-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-14 reveal"></div>
+        <!-- 4-Card Infinite Horizontal Slider (Non-clipping top headroom for rising hover previews) -->
+        <div id="grv-slider-viewport" class="grv-slider-viewport mb-6 reveal" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Our Projects Slider">
+          <div id="featured-projects-grid" class="grv-slider-track"></div>
+        </div>
+
+        <div id="grv-slider-dots" class="grv-dots mb-14" role="tablist" aria-label="Project slide pagination"></div>
 
         <!-- Production Archive Ledger -->
         <div class="surface-card rounded-2xl p-6 sm:p-8 mb-8 reveal">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-[var(--border-subtle)]">
             <div>
               <h3 class="font-display text-xl sm:text-2xl font-bold text-[var(--ink-primary)]">Production Archive Ledger</h3>
-              <p class="text-xs font-mono text-[var(--ink-muted)] mt-0.5">5 additional live builds · hover to highlight</p>
+              <p class="text-xs font-mono text-[var(--ink-muted)] mt-0.5">Additional live builds · hover to highlight</p>
             </div>
             <span class="text-xs font-mono text-[var(--accent)]">Selected Samples</span>
           </div>
@@ -388,7 +411,7 @@
             Leadership &amp; <span class="text-[var(--accent)]">Achievements</span>
           </h2>
           <p class="text-sm sm:text-base text-[var(--ink-muted)] mt-2">
-            Four years of consistent production delivery, team mentorship, and full-stack craftsmanship.
+            Four years of consistent production delivery, team mentorship, and full stack craftsmanship.
           </p>
         </div>
 
@@ -397,7 +420,7 @@
             <span class="inline-block px-2.5 py-1 rounded-full text-[11px] font-mono bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--accent-border)]">Delivery Milestone</span>
             <h3 class="font-display text-xl font-bold text-[var(--ink-primary)]">300+ Websites Built &amp; Launched</h3>
             <p class="text-sm text-[var(--ink-muted)] leading-relaxed">
-              Successfully engineered and deployed over 300 responsive, SEO-ready, and high-converting websites for diverse global businesses.
+              Successfully engineered and deployed over 300 responsive, SEO ready, and high converting websites for diverse global businesses.
             </p>
           </div>
 
@@ -405,7 +428,7 @@
             <span class="inline-block px-2.5 py-1 rounded-full text-[11px] font-mono bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">Leadership</span>
             <h3 class="font-display text-xl font-bold text-[var(--ink-primary)]">Team Leader at Mobrilz Pvt. Ltd.</h3>
             <p class="text-sm text-[var(--ink-muted)] leading-relaxed">
-              Leading frontend and backend developers, reviewing architecture, mentoring juniors, and ensuring pixel-accurate client deliveries.
+              Leading frontend and backend developers, reviewing architecture, mentoring juniors, and ensuring pixel accurate client deliveries.
             </p>
           </div>
 
@@ -477,21 +500,23 @@
 
             <!-- Inquiry Pills -->
             <div class="flex flex-wrap gap-2 mb-5">
-              <button type="button" class="inquiry-pill px-3.5 py-1.5 rounded-full text-xs font-medium cursor-pointer" data-inquiry="Full-Time / Leadership">Full-Time / Leadership</button>
+              <button type="button" class="inquiry-pill px-3.5 py-1.5 rounded-full text-xs font-medium cursor-pointer" data-inquiry="Full Time / Leadership">Full Time / Leadership</button>
               <button type="button" class="inquiry-pill active px-3.5 py-1.5 rounded-full text-xs font-medium cursor-pointer" data-inquiry="Freelance Project">Freelance Project</button>
               <button type="button" class="inquiry-pill px-3.5 py-1.5 rounded-full text-xs font-medium cursor-pointer" data-inquiry="Custom Web App">Custom Web App</button>
               <button type="button" class="inquiry-pill px-3.5 py-1.5 rounded-full text-xs font-medium cursor-pointer" data-inquiry="General Inquiry">General Inquiry</button>
             </div>
 
-            <form id="contact-form" class="space-y-4">
+            <form id="contact-form" action="https://api.web3forms.com/submit" method="POST" class="space-y-4">
+              <input type="hidden" name="access_key" value="5f17876d-6d57-4959-9cf8-6868acf4ac73" />
+              <input type="hidden" id="contact-inquiry-input" name="I read every note personally" value="Freelance Project" />
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label for="contact-name" class="block text-xs font-mono text-[var(--ink-muted)] mb-1.5">Your Name</label>
-                  <input id="contact-name" type="text" required placeholder="John Doe" class="w-full rounded-xl px-4 py-2.5 text-sm bg-[var(--surface-page)] border border-[var(--border-subtle)] text-[var(--ink-primary)] focus:outline-none focus:border-[var(--accent)] transition" />
+                  <input id="contact-name" name="Name" type="text" required placeholder="John Doe" class="w-full rounded-xl px-4 py-2.5 text-sm bg-[var(--surface-page)] border border-[var(--border-subtle)] text-[var(--ink-primary)] focus:outline-none focus:border-[var(--accent)] transition" />
                 </div>
                 <div>
                   <label for="contact-email" class="block text-xs font-mono text-[var(--ink-muted)] mb-1.5">Email Address</label>
-                  <input id="contact-email" type="email" required placeholder="john@company.com" class="w-full rounded-xl px-4 py-2.5 text-sm bg-[var(--surface-page)] border border-[var(--border-subtle)] text-[var(--ink-primary)] focus:outline-none focus:border-[var(--accent)] transition" />
+                  <input id="contact-email" name="Email Address" type="email" required placeholder="john@company.com" class="w-full rounded-xl px-4 py-2.5 text-sm bg-[var(--surface-page)] border border-[var(--border-subtle)] text-[var(--ink-primary)] focus:outline-none focus:border-[var(--accent)] transition" />
                 </div>
               </div>
 
@@ -500,7 +525,7 @@
                   <label for="contact-brief" class="block text-xs font-mono text-[var(--ink-muted)]">Project Brief</label>
                   <span id="brief-count" class="text-xs font-mono text-[var(--ink-muted)]">0 / 500</span>
                 </div>
-                <textarea id="contact-brief" rows="4" maxlength="500" required placeholder="Tell me about your website, timeline, and goals..." class="w-full rounded-xl px-4 py-2.5 text-sm bg-[var(--surface-page)] border border-[var(--border-subtle)] text-[var(--ink-primary)] focus:outline-none focus:border-[var(--accent)] transition resize-none"></textarea>
+                <textarea id="contact-brief" name="Project Brief" rows="4" maxlength="500" required placeholder="Tell me about your website, timeline, and goals..." class="w-full rounded-xl px-4 py-2.5 text-sm bg-[var(--surface-page)] border border-[var(--border-subtle)] text-[var(--ink-primary)] focus:outline-none focus:border-[var(--accent)] transition resize-none"></textarea>
               </div>
 
               <div id="form-status" class="hidden"></div>

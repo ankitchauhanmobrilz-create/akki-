@@ -227,6 +227,80 @@ html.light .hero-glow {
   animation: handWave 2.4s ease-in-out infinite;
 }
 
+@keyframes timelineBob {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  45% {
+    transform: translateY(-9px);
+  }
+  75% {
+    transform: translateY(2px);
+  }
+}
+
+.timeline-bob {
+  animation: timelineBob 4.8s ease-in-out infinite;
+}
+
+.timeline-bob-1 { animation-delay: 0s; }
+.timeline-bob-2 { animation-delay: 0.9s; }
+.timeline-bob-3 { animation-delay: 1.8s; }
+.timeline-bob-4 { animation-delay: 2.7s; }
+
+/* Career Timeline Road & Driving Car Animation (Stops at 1 -> 2 -> 3 -> 4) */
+.timeline-road {
+  width: 14px;
+  background: linear-gradient(180deg, rgba(218, 179, 129, 0.08), rgba(24, 24, 27, 0.95) 8%, rgba(24, 24, 27, 0.95) 92%, rgba(218, 179, 129, 0.08));
+  border-left: 1px solid rgba(218, 179, 129, 0.35);
+  border-right: 1px solid rgba(218, 179, 129, 0.35);
+}
+
+.timeline-road-dashes {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(218, 179, 129, 0.65) 0px,
+    rgba(218, 179, 129, 0.65) 8px,
+    transparent 8px,
+    transparent 18px
+  );
+}
+
+@keyframes carDriveStops {
+  0%, 14% {
+    top: 22px;
+    opacity: 1;
+  }
+  26%, 40% {
+    top: 30%;
+    opacity: 1;
+  }
+  52%, 66% {
+    top: 57%;
+    opacity: 1;
+  }
+  78%, 92% {
+    top: 84%;
+    opacity: 1;
+  }
+  96% {
+    top: 84%;
+    opacity: 0;
+  }
+  98% {
+    top: 22px;
+    opacity: 0;
+  }
+  100% {
+    top: 22px;
+    opacity: 1;
+  }
+}
+
+.timeline-car {
+  animation: carDriveStops 11s ease-in-out infinite;
+}
+
 @keyframes pulseDot {
   0%, 100% {
     opacity: 1;
@@ -329,6 +403,192 @@ html.light .hero-glow {
   background: rgba(6, 7, 10, 0.78);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
+}
+
+/* ==========================================================================
+   GRV-Style 4-Card Infinite Portfolio Slider & Rising Hover Preview
+   ========================================================================== */
+:root {
+  --grv-visible: 3;
+  --grv-gap: 22px;
+  --grv-gold: #c9a227;
+}
+
+@media (max-width: 1120px) {
+  :root {
+    --grv-visible: 2;
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --grv-visible: 1;
+    --grv-gap: 14px;
+  }
+}
+
+.grv-slider-viewport {
+  position: relative;
+  padding-top: 210px; /* Extra headroom so rising preview image is never clipped */
+  margin-top: -155px;
+  padding-bottom: 16px;
+  overflow-x: hidden;
+  overflow-y: visible;
+  outline: none;
+  touch-action: pan-y;
+}
+
+.grv-slider-track {
+  display: flex;
+  gap: var(--grv-gap);
+  transition: transform 0.58s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.grv-slider-track.is-instant {
+  transition: none !important;
+}
+
+.grv-card-slot {
+  flex: 0 0 calc((100% - (var(--grv-visible) - 1) * var(--grv-gap)) / var(--grv-visible));
+  max-width: calc((100% - (var(--grv-visible) - 1) * var(--grv-gap)) / var(--grv-visible));
+  position: relative;
+  box-sizing: border-box;
+  transition:
+    flex-basis 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+    max-width 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+    margin 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.38s ease;
+}
+
+.grv-card {
+  position: relative;
+  height: 100%;
+  border-radius: 18px;
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.36s ease;
+}
+
+/* Preview Image: hidden behind card by default (z-index: 1 < card body z-index: 2) */
+.grv-card-preview {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  height: 175px;
+  border-radius: 14px;
+  overflow: hidden;
+  z-index: 1;
+  border: 1px solid rgba(201, 162, 39, 0.4);
+  background: #0b0b0b;
+  box-shadow: 0 18px 40px -10px rgba(0, 0, 0, 0.85);
+  opacity: 0;
+  transform: translateY(22px) scale(0.94);
+  transition:
+    transform 0.46s cubic-bezier(0.22, 1.2, 0.36, 1),
+    opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.grv-card-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+
+.grv-card-body {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: linear-gradient(180deg, #141414 0%, #0d0d0d 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 18px;
+  padding: 20px;
+  box-shadow: 0 14px 32px -18px rgba(0, 0, 0, 0.85);
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.35s ease,
+    transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.34s ease;
+}
+
+html.light .grv-card-body {
+  background: linear-gradient(180deg, #ffffff 0%, #f5f3ef 100%);
+  border-color: var(--border-subtle);
+}
+
+/* Desktop Hover:
+   1. Card lifts slightly and border glows
+   2. Preview image rises UP above card smoothly */
+@media (hover: hover) {
+  .grv-card-slot:hover .grv-card {
+    transform: translateY(-4px);
+    z-index: 20;
+  }
+
+  .grv-card-slot:hover .grv-card-body {
+    border-color: rgba(201, 162, 39, 0.55);
+    box-shadow: 0 24px 48px -18px rgba(0, 0, 0, 0.9), 0 0 28px -10px rgba(201, 162, 39, 0.25);
+  }
+
+  .grv-card-slot:hover .grv-card-preview {
+    opacity: 1;
+    transform: translateY(-172px) scale(1.04) rotate(-1.5deg);
+    transition-delay: 45ms;
+  }
+}
+
+/* Touch / Mobile: tap toggles preview image cleanly at top of card without breaking swipe */
+@media (hover: none) {
+  .grv-slider-viewport {
+    padding-top: 20px;
+    margin-top: 0;
+  }
+
+  .grv-card.is-preview-open .grv-card-preview {
+    position: relative;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 145px;
+    margin-bottom: 12px;
+    opacity: 1;
+    transform: none;
+    z-index: 3;
+  }
+}
+
+#projects-page-grid .grv-card-slot {
+  flex: none;
+  max-width: 100%;
+  width: 100%;
+}
+
+.grv-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.grv-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  border: none;
+  padding: 0;
+  background: rgba(255, 255, 255, 0.2);
+  cursor: pointer;
+  transition: width 0.25s ease, background-color 0.25s ease;
+}
+
+.grv-dot.is-active {
+  width: 24px;
+  background: var(--grv-gold);
 }
 
 /* Custom Scrollbar */

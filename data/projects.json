@@ -5,15 +5,17 @@
       "category": "Shopify",
       "year": "2026",
       "title": "All Modern Rugs",
-      "subtitle": "Australian E-Commerce Storefront · Shopify",
-      "description": "Custom-tailored Shopify e-commerce storefront for All Modern Rugs featuring responsive collection filtering, high-speed product pages, and conversion-focused checkout flow.",
+      "subtitle": "Australian Ecommerce Storefront · Shopify",
+      "description": "Custom tailored Shopify ecommerce storefront for All Modern Rugs featuring responsive collection filtering, high speed product pages, and conversion focused checkout flow.",
       "domain": "allmodernrugs.com.au",
       "url": "https://allmodernrugs.com.au/",
-      "tags": ["Shopify", "Liquid", "E-Commerce", "JavaScript"],
+      "caseStudyUrl": "#case-all-modern-rugs",
+      "image": "/images/projects/allmodernrugs.jpg",
+      "tags": ["Shopify", "Liquid", "Ecommerce", "JavaScript"],
       "highlights": [
         "Responsive Shopify storefront optimized for large visual rug catalogs.",
         "Smooth collection filtering, size/variant selection, and mobile UX.",
-        "Performance-tuned assets for fast browsing and checkout."
+        "Performance tuned assets for fast browsing and checkout."
       ]
     },
     {
@@ -22,13 +24,15 @@
       "year": "2026",
       "title": "The Drone Guy Network",
       "subtitle": "Aerial Media & Services Platform · WordPress",
-      "description": "Full-featured WordPress website for The Drone Guy Network with custom layouts, media showcase, responsive navigation, and streamlined service inquiries.",
+      "description": "Full featured WordPress website for The Drone Guy Network with custom layouts, media showcase, responsive navigation, and streamlined service inquiries.",
       "domain": "thedroneguynetwork.com",
       "url": "https://thedroneguynetwork.com/",
+      "caseStudyUrl": "#case-the-drone-guy-network",
+      "image": "/images/projects/thedroneguynetwork.jpg",
       "tags": ["WordPress", "PHP", "JavaScript"],
       "highlights": [
         "Custom WordPress build tailored for aerial photography and drone services.",
-        "Responsive media-rich sections with fast page load performance.",
+        "Responsive media rich sections with fast page load performance.",
         "Clean lead generation and service inquiry workflow."
       ]
     },
@@ -38,14 +42,16 @@
       "year": "2026",
       "title": "AFS Joints",
       "subtitle": "Industrial Engineering Platform · Laravel",
-      "description": "Robust Laravel web application for AFS Joints engineered with structured product architecture, clean server-side logic, and responsive UI.",
+      "description": "Robust Laravel web application for AFS Joints engineered with structured product architecture, clean server side logic, and responsive UI.",
       "domain": "afsjoints.com",
       "url": "http://afsjoints.com/",
+      "caseStudyUrl": "#case-afs-joints",
+      "image": "/images/projects/afsjoints.jpg",
       "tags": ["Laravel", "PHP", "MySQL", "Blade"],
       "highlights": [
         "Built on Laravel MVC architecture for reliability and maintainability.",
         "Structured industrial catalog and technical specification pages.",
-        "Secure server-side form handling and responsive layout."
+        "Secure server side form handling and responsive layout."
       ]
     },
     {
@@ -57,11 +63,13 @@
       "description": "Designed and delivered production REST APIs powering the NovaCell mobile application, ensuring fast, secure data exchange and reliable backend workflows.",
       "domain": "novacell.com",
       "url": "http://novacell.com/",
+      "caseStudyUrl": "#case-novacell",
+      "image": "/images/projects/novacell.jpg",
       "tags": ["REST API", "Mobile App API", "Backend"],
       "highlights": [
-        "Architected clean, well-documented REST API endpoints for mobile clients.",
+        "Architected clean, well documented REST API endpoints for mobile clients.",
         "Implemented secure authentication, validation, and structured JSON responses.",
-        "Optimized database queries for low-latency mobile app performance."
+        "Optimized database queries for low latency mobile app performance."
       ]
     },
     {
@@ -73,25 +81,161 @@
       "description": "Bespoke Craft CMS website for Plescort built with modular Twig templates, flexible content fields, and crisp responsive styling.",
       "domain": "plescort.com",
       "url": "https://www.plescort.com/",
+      "caseStudyUrl": "#case-plescort",
+      "image": "/images/projects/plescort.jpg",
       "tags": ["Craft CMS", "Twig", "PHP"],
       "highlights": [
         "Modular Craft CMS matrix/section setup for effortless content management.",
-        "Clean Twig templating with fast server-side rendering.",
-        "Responsive, cross-browser tested frontend experience."
+        "Clean Twig templating with fast server side rendering.",
+        "Responsive, cross browser tested frontend experience."
+      ]
+    },
+    {
+      "id": "sulforaplus",
+      "category": "Shopify",
+      "year": "2026",
+      "title": "SulforaPlus",
+      "subtitle": "Health & Wellness Ecommerce · Shopify",
+      "description": "High converting wellness ecommerce store optimized for mobile shopping, subscription flows, and fast product discovery.",
+      "domain": "sulforaplus.com",
+      "url": "https://www.sulforaplus.com/",
+      "caseStudyUrl": "#case-sulforaplus",
+      "image": "/images/projects/sulforaplus.jpg",
+      "tags": ["Shopify", "Liquid", "Ecommerce"],
+      "highlights": [
+        "Conversion focused product pages and mobile first checkout.",
+        "Clean Liquid sections with fast asset delivery.",
+        "Tailored brand storytelling and trust badges."
+      ]
+    },
+    {
+      "id": "rusal",
+      "category": "WordPress",
+      "year": "2026",
+      "title": "Rusal Windows & Doors",
+      "subtitle": "Architectural Windows & Slidings · WordPress",
+      "description": "Multilingual corporate WordPress website for Rusal featuring Windows, Slidings, Doors showcase, project references, and customer inquiry system.",
+      "domain": "rusal.be",
+      "url": "https://rusal.be/window/",
+      "caseStudyUrl": "#case-rusal",
+      "image": "/images/projects/rusal.jpg",
+      "tags": ["WordPress", "PHP", "Multilingual"],
+      "highlights": [
+        "Custom WordPress build for architectural windows, slidings, and doors.",
+        "Multilingual navigation and structured product reference pages.",
+        "Fast loading hero visuals and streamlined contact workflow."
+      ]
+    },
+    {
+      "id": "badmintoncxn",
+      "category": "WordPress",
+      "year": "2026",
+      "title": "Badminton Connexion (CXN)",
+      "subtitle": "Global Badminton Coaching Platform · WordPress",
+      "description": "Dynamic WordPress platform connecting badminton clubs, players, and coaches worldwide with camp creation and multilingual support.",
+      "domain": "badmintoncxn.com",
+      "url": "https://badmintoncxn.com/",
+      "caseStudyUrl": "#case-badmintoncxn",
+      "image": "/images/projects/badmintoncxn.jpg",
+      "tags": ["WordPress", "PHP", "JavaScript"],
+      "highlights": [
+        "Custom sports community UI connecting clubs, players, and coaches.",
+        "Camp builder and onboarding flows with responsive layout.",
+        "Multilingual switcher and high contrast dark theme design."
+      ]
+    },
+    {
+      "id": "mijnvliegengordijn",
+      "category": "WordPress",
+      "year": "2026",
+      "title": "Mijn Vliegengordijn",
+      "subtitle": "Dutch Insect Screens & Curtains · WordPress",
+      "description": "Ecommerce WordPress & WooCommerce store for magnetic fly screens and custom insect curtains with measurement guides and selection aid.",
+      "domain": "mijnvliegengordijn.nl",
+      "url": "https://www.mijnvliegengordijn.nl/",
+      "caseStudyUrl": "#case-mijnvliegengordijn",
+      "image": "/images/projects/mijnvliegengordijn.jpg",
+      "tags": ["WordPress", "WooCommerce", "PHP"],
+      "highlights": [
+        "WooCommerce storefront tailored for custom sized fly curtains.",
+        "Interactive selection aid, measurement instructions, and WhatsApp support.",
+        "Optimized Dutch/English user experience and fast mobile checkout."
+      ]
+    },
+    {
+      "id": "swd-precision",
+      "category": "Wix",
+      "year": "2026",
+      "title": "SWD Precision Ltd.",
+      "subtitle": "Precision Engineering Solutions · Wix",
+      "description": "Industrial precision engineering website for SWD Precision Ltd. showcasing 50+ years of CNC machining expertise, machinery list, and instant quote calls.",
+      "domain": "swdprecisionltd.co.uk",
+      "url": "https://www.swdprecisionltd.co.uk/",
+      "caseStudyUrl": "#case-swd-precision",
+      "image": "/images/projects/swdprecision.jpg",
+      "tags": ["Wix", "Velo", "Responsive UI"],
+      "highlights": [
+        "Custom Wix industrial layout with machinery inventory and service showcase.",
+        "High-contrast typography and direct call to action header.",
+        "Mobile optimized navigation and fast asset delivery."
+      ]
+    },
+    {
+      "id": "profile-traders",
+      "category": "Wix",
+      "year": "2026",
+      "title": "Profile Traders",
+      "subtitle": "Market Profile Trading & Education · Wix",
+      "description": "Trading education & advisory platform for Profile Traders featuring pricing tiers, performance metrics, video library, and member login.",
+      "domain": "profile-traders.com",
+      "url": "https://www.profile-traders.com/",
+      "caseStudyUrl": "#case-profile-traders",
+      "image": "/images/projects/profiletraders.jpg",
+      "tags": ["Wix", "Membership", "UI/UX"],
+      "highlights": [
+        "Structured trading education portal with pricing, FAQs, and video modules.",
+        "Member area integration and lead capture workflows.",
+        "Clean financial data presentation across desktop and mobile."
+      ]
+    },
+    {
+      "id": "ijot-consulting",
+      "category": "Wix",
+      "year": "2026",
+      "title": "iJOT Story Consulting",
+      "subtitle": "Film & Story Consulting · Wix",
+      "description": "Atmospheric Wix website for iJOT Story Consulting empowering Indian filmmakers and writers with story first consulting and movement dispatches.",
+      "domain": "ijotconsulting.com",
+      "url": "https://www.ijotconsulting.com/",
+      "caseStudyUrl": "#case-ijot-consulting",
+      "image": "/images/projects/ijotconsulting.jpg",
+      "tags": ["Wix", "Storytelling UI", "Responsive"],
+      "highlights": [
+        "Rich cinematic hero design with custom typography and bold metrics.",
+        "Modular sections for services, field guide, and dispatches.",
+        "Smooth responsive transitions across viewports."
+      ]
+    },
+    {
+      "id": "morgan-fleming",
+      "category": "Wix",
+      "year": "2026",
+      "title": "Morgan-Fleming & Partners",
+      "subtitle": "Executive Search Advisory · Wix",
+      "description": "Executive search and leadership consulting website for Morgan-Fleming & Partners serving manufacturing and healthcare leaders across the US and Europe.",
+      "domain": "morgan-fleming.com",
+      "url": "https://www.morgan-fleming.com/",
+      "caseStudyUrl": "#case-morgan-fleming",
+      "image": "/images/projects/morganfleming.jpg",
+      "tags": ["Wix", "Corporate UI", "SEO"],
+      "highlights": [
+        "Refined editorial typography tailored for executive search trust.",
+        "Clear industry and service breakdown with direct consultation CTAs.",
+        "Clean, fast loading responsive layout."
       ]
     }
   ],
   "archive": [
-    {
-      "id": "sulforaplus",
-      "year": "2026",
-      "title": "SulforaPlus",
-      "subtitle": "Health & Wellness E-Commerce Store",
-      "sector": "Shopify",
-      "domain": "sulforaplus.com",
-      "url": "https://www.sulforaplus.com/",
-      "stack": ["Shopify", "Liquid", "E-Commerce"]
-    },
     {
       "id": "oe-genuine-parts",
       "year": "2026",
@@ -99,37 +243,41 @@
       "subtitle": "Automotive Genuine Parts Website",
       "sector": "WordPress",
       "domain": "oegenuineparts.com",
-      "url": "http://oegenuineparts.com/",
+      "url": "https://oegenuineparts.com/",
+      "image": "/images/projects/oegenuineparts.jpg",
       "stack": ["WordPress", "PHP", "JavaScript"]
     },
     {
       "id": "cs-praxis",
       "year": "2026",
       "title": "CS Praxis",
-      "subtitle": "Consulting & Professional Services",
+      "subtitle": "Aesthetic & Medical Clinic Portal",
       "sector": "WordPress",
       "domain": "cspraxis.com",
       "url": "https://www.cspraxis.com/",
+      "image": "/images/projects/cspraxis.jpg",
       "stack": ["WordPress", "PHP", "UI/UX"]
     },
     {
       "id": "3owens",
       "year": "2026",
-      "title": "3Owens",
-      "subtitle": "Business & Digital Presence Platform",
+      "title": "3Owens Consulting",
+      "subtitle": "Sales Strategy & Business Consulting",
       "sector": "WordPress",
       "domain": "3owens.com",
       "url": "https://3owens.com/",
+      "image": "/images/projects/3owens.jpg",
       "stack": ["WordPress", "Custom Theme", "PHP"]
     },
     {
       "id": "projects-on-time",
       "year": "2026",
       "title": "Projects On Time Ltd.",
-      "subtitle": "Construction & Project Management Site",
+      "subtitle": "Consulting, Training & Research",
       "sector": "WordPress",
       "domain": "projectsontimeltd.com",
       "url": "https://projectsontimeltd.com/",
+      "image": "/images/projects/projectsontime.jpg",
       "stack": ["WordPress", "PHP", "Responsive"]
     }
   ]

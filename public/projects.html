@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Projects &amp; Portfolio | Ankit Chauhan — 300+ Websites Shipped</title>
+  <meta name="description" content="Explore Ankit Chauhan's live shipped projects across Shopify, WordPress, Laravel, Craft CMS, and Mobile App REST APIs." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="http://localhost:3000/projects" />
+  <meta property="og:title" content="Our Projects &amp; Portfolio | Ankit Chauhan" />
+  <meta property="og:description" content="Featured builds &amp; live platforms across Shopify, WordPress, Laravel, Mobile App API, and Craft CMS." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2306070a'/%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='%23dab381' stroke-width='2.5' stroke-opacity='0.6'/%3E%3Cpath d='M18 45L27 19h4l9 26h-4.5l-2-6.2h-9L22.5 45H18zm7.6-10h6.8L29 24.4 25.6 35z' fill='%23f6f5f2'/%3E%3Ccircle cx='46' cy='41' r='4' fill='%23dab381'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body class="min-h-screen flex flex-col">
+  <canvas id="bg-particles" aria-hidden="true"></canvas>
+  <div id="cursor-glow" aria-hidden="true"></div>
+  <div id="scroll-progress"></div>
+
+  <header class="sticky top-0 left-0 w-full z-50 px-4 sm:px-6 lg:px-8 pt-4 pb-2">
+    <div class="mx-auto max-w-6xl flex items-center justify-between rounded-full nav-pill px-4 sm:px-5 py-2.5">
+      <a href="/" class="flex items-center gap-2.5 group" aria-label="Ankit Chauhan Home">
+        <svg class="w-9 h-9 shrink-0 transition-transform duration-300 group-hover:scale-105" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="1.5" y="1.5" width="41" height="41" rx="12" fill="var(--surface-muted)" stroke="var(--accent)" stroke-opacity="0.55" stroke-width="1.5"/>
+          <path d="M12.5 30.5L18.5 13.5H21.8L27.8 30.5H24.6L23.2 26.2H17.1L15.7 30.5H12.5ZM18 23.5H22.3L20.15 16.9L18 23.5Z" fill="var(--ink-primary)"/>
+          <path d="M32.5 22.8C32.5 20.5 30.9 19 28.9 19C26.7 19 25.2 20.7 25.2 23.1C25.2 25.5 26.7 27.2 28.9 27.2C30.4 27.2 31.6 26.4 32.1 25.2" stroke="var(--accent)" stroke-width="2.1" stroke-linecap="round"/>
+          <circle cx="33.5" cy="14" r="2.2" fill="var(--accent)"/>
+        </svg>
+        <span class="font-display font-bold text-lg tracking-tight text-[var(--ink-primary)]">Ankit<span class="text-[var(--accent)]">.</span></span>
+      </a>
+      <nav class="hidden md:flex items-center gap-1" aria-label="Main navigation">
+        <a href="/" data-route="/" class="nav-link px-3.5 py-1.5 rounded-full text-xs font-medium">Home</a>
+        <a href="/about" data-route="/about" class="nav-link px-3.5 py-1.5 rounded-full text-xs font-medium">About</a>
+        <a href="/experience" data-route="/experience" class="nav-link px-3.5 py-1.5 rounded-full text-xs font-medium">Experience</a>
+        <a href="/projects" data-route="/projects" class="nav-link active px-3.5 py-1.5 rounded-full text-xs font-medium">Projects</a>
+        <a href="/contact" data-route="/contact" class="nav-link px-3.5 py-1.5 rounded-full text-xs font-medium">Contact</a>
+      </nav>
+      <div class="flex items-center gap-2">
+        <a href="/contact" class="hidden sm:inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-semibold bg-[var(--ink-primary)] text-[var(--surface-page)] hover:opacity-90 transition">Let's Talk</a>
+        <button id="theme-toggle" type="button" aria-label="Toggle theme" class="w-9 h-9 rounded-full flex items-center justify-center border border-[var(--border-subtle)] bg-[var(--surface-muted)] text-[var(--ink-primary)] hover:border-[var(--accent)] transition cursor-pointer"></button>
+        <button id="mobile-menu-btn" type="button" aria-label="Open menu" class="md:hidden w-9 h-9 rounded-full flex items-center justify-center border border-[var(--border-subtle)] bg-[var(--surface-muted)] text-[var(--ink-primary)] cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="mobile-menu" class="hidden md:hidden mx-auto max-w-6xl mt-2 rounded-2xl nav-pill p-3 flex flex-col gap-1">
+      <a href="/" class="px-3.5 py-2 rounded-xl text-sm text-[var(--ink-primary)] hover:bg-[var(--surface-muted)]">Home</a>
+      <a href="/about" class="px-3.5 py-2 rounded-xl text-sm text-[var(--ink-primary)] hover:bg-[var(--surface-muted)]">About</a>
+      <a href="/experience" class="px-3.5 py-2 rounded-xl text-sm text-[var(--ink-primary)] hover:bg-[var(--surface-muted)]">Experience</a>
+      <a href="/projects" class="px-3.5 py-2 rounded-xl text-sm font-semibold text-[var(--accent)] hover:bg-[var(--surface-muted)]">Projects</a>
+      <a href="/contact" class="px-3.5 py-2 rounded-xl text-sm text-[var(--ink-primary)] hover:bg-[var(--surface-muted)]">Contact</a>
+    </div>
+  </header>
+
+  <main id="main-content" class="flex-grow">
+    <section id="projects" class="py-16 sm:py-24 overflow-x-clip">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 reveal is-visible">
+          <div>
+            <p class="text-xs font-mono uppercase tracking-[0.2em] text-[#c9a227] mb-2">04 / Portfolio</p>
+            <h1 class="font-display text-4xl sm:text-5xl font-extrabold text-[var(--ink-primary)]">
+              Our <span class="text-[#c9a227]">Projects</span>
+            </h1>
+            <p class="text-sm sm:text-base text-[var(--ink-muted)] mt-3 max-w-2xl">
+              Featured builds &amp; live platforms across Shopify, WordPress, Laravel, Craft CMS, and Mobile App APIs.
+            </p>
+          </div>
+          <span class="px-3 py-1.5 rounded-full text-xs font-mono border border-[var(--border-subtle)] bg-[var(--surface-card)] text-[var(--ink-muted)] self-start sm:self-auto">
+            300+ Total Websites Built
+          </span>
+        </div>
+
+        <div id="projects-page-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-14 pt-12 mb-16 reveal is-visible"></div>
+
+        <div class="surface-card rounded-2xl p-6 sm:p-8 mb-8 reveal is-visible">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-[var(--border-subtle)]">
+            <div>
+              <h2 class="font-display text-xl sm:text-2xl font-bold text-[var(--ink-primary)]">Production Archive Ledger</h2>
+              <p class="text-xs font-mono text-[var(--ink-muted)] mt-0.5">Additional live builds · hover to highlight</p>
+            </div>
+            <span class="text-xs font-mono text-[var(--accent)]">Selected Samples</span>
+          </div>
+          <div id="archive-ledger-list" class="divide-y divide-transparent"></div>
+        </div>
+
+        <div class="surface-card rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5 reveal is-visible">
+          <div>
+            <p class="text-xs font-mono uppercase tracking-wider text-[var(--accent)] mb-1">Full Catalog</p>
+            <h2 class="font-display text-xl sm:text-2xl font-bold text-[var(--ink-primary)]">Explore all 10 live shipped projects</h2>
+            <p class="text-sm text-[var(--ink-muted)] mt-1">Filter by Shopify, WordPress, Laravel, Mobile App API, or Craft CMS.</p>
+          </div>
+          <button id="open-archive-btn" type="button" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold bg-[var(--ink-primary)] text-[var(--surface-page)] hover:opacity-90 transition shrink-0 cursor-pointer">
+            Browse Archive
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer" class="relative bg-[#09090b] text-[var(--ink-primary)] border-t border-[var(--border-subtle)] pt-20 sm:pt-28 pb-16 overflow-hidden transition-colors duration-300 select-none">
+    <canvas id="footer-snow-canvas" aria-hidden="true" class="pointer-events-none absolute inset-0 w-full h-full z-10"></canvas>
+    <div aria-hidden="true" class="absolute -top-24 left-1/2 -translate-x-1/2 w-[38rem] h-[16rem] bg-white/[0.04] blur-3xl rounded-full pointer-events-none"></div>
+    <div aria-hidden="true" class="pointer-events-none select-none absolute inset-x-0 bottom-5 sm:bottom-3 flex items-center justify-center overflow-hidden px-4 py-1">
+      <span class="font-display text-[12vw] sm:text-[10vw] font-extrabold uppercase tracking-[0.14em] leading-[1.1] text-white/[0.04] whitespace-nowrap">Ankit</span>
+    </div>
+    <div id="footer-snowmen-layer" class="pointer-events-none absolute inset-x-0 bottom-0 h-56 z-20 overflow-visible"></div>
+    <div class="relative z-20 max-w-4xl mx-auto px-4 sm:px-6 text-center">
+      <div class="mb-7">
+        <a href="/" class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-white hover:opacity-85 transition-opacity">Ankit Chauhan</a>
+        <p class="mt-2 text-sm text-neutral-400 font-sans">Senior Developer &amp; Team Leader @ Mobrilz</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-3 justify-center mb-10">
+        <a href="tel:+919639563696" aria-label="Call 9639563696" class="inline-flex items-center justify-center transition-all duration-200 hover:-translate-y-0.5 border border-neutral-800 bg-[#0e0f12] text-neutral-400 hover:text-white hover:border-[#dab381] w-10 h-10 rounded-full"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg></a>
+        <a href="mailto:ankitkrajput46@gmail.com" aria-label="Email ankitkrajput46@gmail.com" class="inline-flex items-center justify-center transition-all duration-200 hover:-translate-y-0.5 border border-neutral-800 bg-[#0e0f12] text-neutral-400 hover:text-white hover:border-[#dab381] w-10 h-10 rounded-full"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></a>
+        <a href="/contact" aria-label="Contact" class="inline-flex items-center justify-center transition-all duration-200 hover:-translate-y-0.5 border border-neutral-800 bg-[#0e0f12] text-neutral-400 hover:text-white hover:border-[#dab381] w-10 h-10 rounded-full"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg></a>
+      </div>
+      <div class="pt-7 border-t border-neutral-800/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-400">
+        <p class="font-mono uppercase tracking-[0.18em] text-[11px] tabular-nums">End of the line · <span id="footer-ist-time" class="text-neutral-300">--:-- IST</span></p>
+        <p class="font-light">&copy; 2026 Ankit Chauhan. Crafted with care.</p>
+        <a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;" class="inline-flex items-center gap-1.5 text-neutral-400 hover:text-white transition-colors">Back to top <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/></svg></a>
+      </div>
+    </div>
+    <div class="hidden lg:flex flex-col items-end absolute right-6 bottom-0 z-20 select-none">
+      <a href="https://wa.me/919639563696" target="_blank" rel="noopener noreferrer" class="mb-1 mr-4 rounded-xl rounded-br-xs border border-neutral-800 bg-[#0e0f12]/95 backdrop-blur-md px-3 py-1.5 font-mono text-[11px] text-neutral-200 shadow-lg whitespace-nowrap flex items-center gap-2 hover:border-[#25D366] transition-colors">
+        <span class="w-1.5 h-1.5 rounded-full bg-[#25D366] shrink-0"></span>
+        <span>WhatsApp · 9639563696 ↗</span>
+      </a>
+      <a href="https://wa.me/919639563696" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp 9639563696" class="relative w-24 h-32 cursor-pointer hover:scale-105 transition-transform animate-snowman block">
+        <svg viewBox="0 0 120 160" class="w-full h-full drop-shadow-[0_0_14px_rgba(255,255,255,0.45)]" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs><radialGradient id="waSnowGrad" cx="40%" cy="35%" r="65%"><stop offset="0%" stop-color="#ffffff"/><stop offset="75%" stop-color="#eef2ff"/><stop offset="100%" stop-color="#dbeafe"/></radialGradient></defs>
+          <path d="M36 86 L12 68 M22 76 L16 64" stroke="#5c3a21" stroke-width="3.2" stroke-linecap="round"/><path d="M84 86 L108 68 M98 76 L104 64" stroke="#5c3a21" stroke-width="3.2" stroke-linecap="round"/>
+          <circle cx="60" cy="126" r="28" fill="url(#waSnowGrad)"/><circle cx="60" cy="84" r="22" fill="url(#waSnowGrad)"/><circle cx="60" cy="48" r="16" fill="url(#waSnowGrad)"/>
+          <circle cx="60" cy="76" r="2.6" fill="#09090b"/><circle cx="60" cy="86" r="2.6" fill="#09090b"/><circle cx="60" cy="96" r="2.6" fill="#09090b"/>
+          <circle cx="54" cy="44" r="2.3" fill="#1e3a8a"/><circle cx="66" cy="44" r="2.3" fill="#1e3a8a"/><circle cx="60" cy="49" r="2.4" fill="#f97316"/>
+          <rect x="52" y="54" width="16" height="4" rx="2" fill="#c7d2fe"/><rect x="42" y="31" width="36" height="5" rx="2" fill="#18181b"/><rect x="47" y="13" width="26" height="18" rx="2" fill="#09090b"/><rect x="47" y="27.5" width="26" height="3.5" fill="#dc2626"/>
+        </svg>
+      </a>
+    </div>
+  </footer>
+
+  <!-- CASE STUDY MODAL -->
+  <div id="case-study-modal" class="hidden fixed inset-0 z-[110] modal-backdrop flex items-center justify-center p-4">
+    <div class="surface-card rounded-3xl max-w-xl w-full p-6 sm:p-8 relative max-h-[90vh] overflow-y-auto">
+      <button id="close-case-modal" type="button" aria-label="Close modal" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-[var(--surface-muted)] border border-[var(--border-subtle)] flex items-center justify-center text-[var(--ink-primary)] hover:border-[var(--accent)] cursor-pointer">✕</button>
+      <p id="modal-category" class="text-xs font-mono text-[var(--accent)] uppercase tracking-wider mb-2"></p>
+      <h3 id="modal-title" class="font-display text-2xl sm:text-3xl font-bold text-[var(--ink-primary)] mb-1"></h3>
+      <p id="modal-subtitle" class="text-sm font-medium text-[var(--accent)] mb-4"></p>
+      <p id="modal-description" class="text-sm leading-relaxed text-[var(--ink-muted)] mb-5"></p>
+      <div class="mb-5">
+        <p class="text-xs font-mono uppercase tracking-wider text-[var(--ink-primary)] mb-2.5">Engineering Highlights</p>
+        <ul id="modal-highlights" class="space-y-2"></ul>
+      </div>
+      <div id="modal-tags" class="flex flex-wrap gap-2 mb-6"></div>
+      <a id="modal-live-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold bg-[var(--ink-primary)] text-[var(--surface-page)] hover:opacity-90 transition">Visit Live Site ↗</a>
+    </div>
+  </div>
+
+  <!-- FULL ARCHIVE MODAL -->
+  <div id="archive-modal" class="hidden fixed inset-0 z-[110] modal-backdrop flex items-center justify-center p-4">
+    <div class="surface-card rounded-3xl max-w-4xl w-full p-6 sm:p-8 relative max-h-[90vh] overflow-y-auto">
+      <button id="close-archive-modal" type="button" aria-label="Close archive" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-[var(--surface-muted)] border border-[var(--border-subtle)] flex items-center justify-center text-[var(--ink-primary)] hover:border-[var(--accent)] cursor-pointer">✕</button>
+      <p class="text-xs font-mono uppercase tracking-wider text-[var(--accent)] mb-1">Project Archive</p>
+      <h3 class="font-display text-2xl sm:text-3xl font-bold text-[var(--ink-primary)] mb-4">All 10 Live Shipped Projects</h3>
+      <div class="flex flex-wrap gap-2 mb-6">
+        <button type="button" class="archive-filter-btn cap-tab active px-3.5 py-1.5 rounded-full text-xs font-mono cursor-pointer" data-filter="all">All</button>
+        <button type="button" class="archive-filter-btn cap-tab px-3.5 py-1.5 rounded-full text-xs font-mono cursor-pointer" data-filter="Shopify">Shopify</button>
+        <button type="button" class="archive-filter-btn cap-tab px-3.5 py-1.5 rounded-full text-xs font-mono cursor-pointer" data-filter="WordPress">WordPress</button>
+        <button type="button" class="archive-filter-btn cap-tab px-3.5 py-1.5 rounded-full text-xs font-mono cursor-pointer" data-filter="Laravel">Laravel</button>
+        <button type="button" class="archive-filter-btn cap-tab px-3.5 py-1.5 rounded-full text-xs font-mono cursor-pointer" data-filter="API">Mobile App API</button>
+        <button type="button" class="archive-filter-btn cap-tab px-3.5 py-1.5 rounded-full text-xs font-mono cursor-pointer" data-filter="Craft CMS">Craft CMS</button>
+        <button type="button" class="archive-filter-btn cap-tab px-3.5 py-1.5 rounded-full text-xs font-mono cursor-pointer" data-filter="Wix">Wix</button>
+      </div>
+      <div id="archive-modal-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </div>
+  </div>
+  <script src="/js/main.js"></script>
+</body>
+</html>
